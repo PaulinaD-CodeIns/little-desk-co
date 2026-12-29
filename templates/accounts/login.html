@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+    <div class="auth-card">
+
+        <div class="text-center mb-4">
+            <p class="eyebrow">Your little workspace</p>
+            <h1>Welcome back</h1>
+            <p>Log in to your account.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit" class="btn btn-brand w-100">
+                Log in
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            New to The Little Desk Co.?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

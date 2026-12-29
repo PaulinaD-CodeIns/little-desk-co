@@ -208,3 +208,55 @@ a {
 .category-card:hover {
     background-color: var(--sage);
 }
+
+/* Authentication forms */
+
+.auth-card {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 6px;
+}
+
+.auth-card label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.auth-card input:not([type="hidden"]) {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--sand);
+    border-radius: 4px;
+}
+
+.auth-card input:focus {
+    outline: 2px solid var(--sage);
+    outline-offset: 1px;
+}
+
+.auth-card .helptext {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.auth-card ul {
+    font-size: 0.8rem;
+    padding-left: 20px;
+}
+
+.errorlist {
+    color: #a12626;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 20px;
+    }
+}

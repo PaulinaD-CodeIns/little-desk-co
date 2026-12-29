@@ -54,15 +54,59 @@
 
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav ms-auto">
+
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'home' %}">Home</a>
+                            <a class="nav-link" href="{% url 'home' %}">
+                                Home
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'product_list' %}">Shop</a>
+                            <a class="nav-link" href="{% url 'product_list' %}">
+                                Shop
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'home' %}#about">About</a>
+                            <a class="nav-link" href="{% url 'home' %}#about">
+                                About
+                            </a>
                         </li>
+
+                        <!-- Authentication navigation -->
+                        {% if user.is_authenticated %}
+
+                            <li class="nav-item">
+                                <span class="nav-link">
+                                    Hi, {{ user.username }}
+                                </span>
+                            </li>
+
+                            <li class="nav-item">
+                                <form method="POST" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="nav-link">
+                                        Log out
+                                    </button>
+                                </form>
+                            </li>
+
+                        {% else %}
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'login' %}">
+                                    Log in
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'register' %}">
+                                    Register
+                                </a>
+                            </li>
+
+                        {% endif %}
+
                     </ul>
                 </div>
 
