@@ -260,3 +260,47 @@ a {
         padding: 20px;
     }
 }
+
+/* Shopping basket */
+
+.quantity-input {
+    max-width: 90px;
+}
+
+.basket-item {
+    background-color: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.basket-item h2 a {
+    text-decoration: none;
+}
+
+.basket-item h2 a:hover {
+    text-decoration: underline;
+}
+
+.basket-item .product-placeholder {
+    font-size: 0.85rem;
+    padding: 10px;
+    text-align: center;
+}
+
+.basket-summary {
+    background-color: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 6px;
+    padding: 25px;
+}
+
+@media (max-width: 576px) {
+    .basket-item {
+        padding: 15px;
+    }
+
+    .basket-summary {
+        padding: 20px;
+    }
+}

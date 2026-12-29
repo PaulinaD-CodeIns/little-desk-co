@@ -38,6 +38,34 @@
 
             <p class="text-success">In stock</p>
 
+            <!-- Add to basket form -->
+            <form method="POST"
+                  action="{% url 'add_to_basket' product.id %}"
+                  class="mt-4">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="quantity" class="form-label">
+                        Quantity
+                    </label>
+
+                    <input type="number"
+                           name="quantity"
+                           id="quantity"
+                           value="1"
+                           min="1"
+                           max="99"
+                           class="form-control quantity-input"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-brand">
+                    Add to basket
+                </button>
+
+            </form>
+
         </div>
 
     </div>

@@ -106,7 +106,14 @@
                             </li>
 
                         {% endif %}
-
+                        
+                            <!-- Shopping basket -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="{% url 'view_basket' %}">
+                                Basket ({{ basket_count }})
+                            </a>
+                        </li>
                     </ul>
                 </div>
 

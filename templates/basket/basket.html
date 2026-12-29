@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping basket{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <p class="eyebrow">Your little collection</p>
+        <h1>Shopping basket</h1>
+    </div>
+
+    {% if basket_items %}
+
+        <div class="row g-4">
+
+            <!-- Basket items -->
+            <div class="col-lg-8">
+
+                {% for item in basket_items %}
+
+                    <article class="basket-item mb-3">
+
+                        <div class="row g-3 align-items-center">
+
+                            <div class="col-4 col-md-3">
+                                <div class="product-placeholder">
+                                    The Little Desk Co.
+                                </div>
+                            </div>
+
+                            <div class="col-8 col-md-9">
+
+                                <h2 class="h5">
+                                    <a href="{% url 'product_detail' item.product.id %}">
+                                        {{ item.product.name }}
+                                    </a>
+                                </h2>
+
+                                <p class="mb-2">
+                                    £{{ item.product.price|floatformat:2 }} each
+                                </p>
+
+                                <!-- Update quantity -->
+                                <form method="POST"
+                                      action="{% url 'update_basket' item.product.id %}"
+                                      class="d-flex flex-wrap align-items-end gap-2 mb-3">
+
+                                    {% csrf_token %}
+
+                                    <div>
+                                        <label for="quantity-{{ item.product.id }}"
+                                               class="form-label">
+                                            Quantity
+                                        </label>
+
+                                        <input type="number"
+                                               name="quantity"
+                                               id="quantity-{{ item.product.id }}"
+                                               value="{{ item.quantity }}"
+                                               min="1"
+                                               max="99"
+                                               class="form-control quantity-input"
+                                               required>
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-outline-secondary">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                                <p class="fw-bold">
+                                    Subtotal: £{{ item.subtotal|floatformat:2 }}
+                                </p>
+
+                                <!-- Remove product -->
+                                <form method="POST"
+                                      action="{% url 'remove_from_basket' item.product.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm">
+                                        Remove
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+                <a href="{% url 'product_list' %}"
+                   class="btn btn-outline-secondary mt-3">
+                    Continue shopping
+                </a>
+
+            </div>
+
+            <!-- Order summary -->
+            <div class="col-lg-4">
+
+                <div class="basket-summary">
+
+                    <h2 class="h4 mb-4">Order summary</h2>
+
+                    <div class="d-flex justify-content-between">
+                        <span>Items</span>
+                        <span>{{ basket_count }}</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between fw-bold mb-4">
+                        <span>Total</span>
+                        <span>£{{ total|floatformat:2 }}</span>
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-brand w-100"
+                            disabled>
+                        Proceed to checkout
+                    </button>
+
+                    <p class="small text-muted mt-3 mb-0">
+                        Checkout coming soon.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty basket -->
+        <div class="text-center py-5">
+
+            <h2 class="h4">Your basket is empty</h2>
+
+            <p>
+                Find a little something to brighten your workday.
+            </p>
+
+            <a href="{% url 'product_list' %}"
+               class="btn btn-brand">
+                Explore the shop
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -8,4 +8,5 @@ urlpatterns = [
     path('', home, name='home'),
     path('products/', include('products.urls')),
     path('accounts/', include('accounts.urls')),
+    path('basket/', include('basket.urls')),
 ]
