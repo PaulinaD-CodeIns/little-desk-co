@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <a href="{% url 'product_list' %}"
+       class="d-inline-block mb-4">
+        &larr; Back to shop
+    </a>
+
+    <div class="row g-5 align-items-center">
+
+        <!-- Product image -->
+        <div class="col-md-6">
+            <div class="product-placeholder detail-placeholder">
+                The Little Desk Co.
+            </div>
+        </div>
+
+        <!-- Product information -->
+        <div class="col-md-6">
+
+            <p class="eyebrow">{{ product.category.name }}</p>
+
+            <h1 class="mb-3">{{ product.name }}</h1>
+
+            <p class="fs-3 fw-bold">
+                £{{ product.price }}
+            </p>
+
+            <p class="mb-4">
+                {{ product.description }}
+            </p>
+
+            <p class="text-success">In stock</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -19,7 +19,7 @@
                     creative spaces and everyday inspiration.
                 </p>
 
-                <a href="#shop" class="btn btn-brand">
+                <a href="{% url 'product_list' %}" class="btn btn-brand"></a>
                     Shop the collection
                 </a>
 
@@ -38,9 +38,12 @@
 
             {% for category in categories %}
                 <div class="col-6 col-lg-3">
-                    <div class="category-card">
-                        <h3 class="h5">{{ category.name }}</h3>
-                    </div>
+                    <a href="{% url 'product_list' %}?category={{ category.id }}"
+                       class="category-link">
+                        <div class="category-card">
+                            <h3 class="h5">{{ category.name }}</h3>
+                        </div>
+                    </a>
                 </div>
             {% endfor %}
 

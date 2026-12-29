@@ -165,3 +165,46 @@ a {
         margin-left: 0;
     }
 }
+
+/* Product catalogue */
+
+.product-card {
+    border: 1px solid var(--sand);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+.product-card a {
+    text-decoration: none;
+}
+
+.product-placeholder {
+    background-color: var(--sand);
+    color: var(--forest);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.detail-placeholder {
+    font-size: 2rem;
+}
+
+.category-link {
+    text-decoration: none;
+    display: block;
+    height: 100%;
+}
+
+.category-card:hover {
+    background-color: var(--sage);
+}
