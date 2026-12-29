@@ -1,0 +1,84 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ board.title }} | The Little Desk Co.{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+
+    <a href="{% url 'board_list' %}" class="d-inline-block mb-4">
+        &larr; Back to my DeskBoards
+    </a>
+
+    <div class="deskboard-card mb-5">
+
+        <p class="eyebrow">Your personal collection</p>
+
+        <h1>{{ board.title }}</h1>
+
+        <p>{{ board.description|linebreaksbr }}</p>
+
+        <p class="small text-muted">
+            Created {{ board.created_at|date:"d M Y" }}
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'edit_board' board.id %}"
+               class="btn btn-brand">
+                Edit DeskBoard
+            </a>
+
+            <a href="{% url 'delete_board' board.id %}"
+               class="btn btn-outline-danger">
+                Delete DeskBoard
+            </a>
+        </div>
+
+    </div>
+
+    <h2 class="mb-4">Your selected stationery</h2>
+
+    <div class="row g-4">
+
+        {% for product in board.products.all %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <article class="product-card h-100">
+
+                    <div class="product-placeholder">
+                        The Little Desk Co.
+                    </div>
+
+                    <div class="p-3">
+
+                        <h3 class="h5">{{ product.name }}</h3>
+
+                        <p>£{{ product.price }}</p>
+
+                        {% if product.is_available %}
+                            <a href="{% url 'product_detail' product.id %}"
+                               class="btn btn-brand">
+                                View product
+                            </a>
+                        {% else %}
+                            <p class="text-muted">Currently unavailable</p>
+                        {% endif %}
+
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <p>Your DeskBoard doesn't contain any products yet.</p>
+
+                <a href="{% url 'edit_board' board.id %}"
+                   class="btn btn-brand">
+                    Add products
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+{% endblock %}

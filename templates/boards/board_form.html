@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | The Little Desk Co.{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+
+    <div class="deskboard-form mx-auto">
+
+        <p class="eyebrow">Make it yours</p>
+
+        <h1>{{ page_title }}</h1>
+
+        <p>Choose stationery that inspires your ideal workspace.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                <button type="submit" class="btn btn-brand">
+                    Save DeskBoard
+                </button>
+
+                {% if board %}
+                    <a href="{% url 'board_detail' board.id %}"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                {% else %}
+                    <a href="{% url 'board_list' %}"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+{% endblock %}

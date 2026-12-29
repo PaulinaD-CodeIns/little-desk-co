@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete DeskBoard | The Little Desk Co.{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+
+    <div class="deskboard-form mx-auto">
+
+        <h1>Delete DeskBoard</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ board.title }}</strong>?
+        </p>
+
+        <p>This action cannot be undone.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, delete DeskBoard
+                </button>
+
+                <a href="{% url 'board_detail' board.id %}"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+{% endblock %}

@@ -355,3 +355,46 @@ a {
         padding: 20px;
     }
 }
+
+/* DeskBoard pages */
+
+.deskboard-card {
+    background-color: #F8F5EF;
+    border: 1px solid #DCCDBD;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.deskboard-form {
+    max-width: 700px;
+    background-color: #ffffff;
+    border: 1px solid #DCCDBD;
+    border-radius: 6px;
+    padding: 30px;
+}
+
+.deskboard-form label {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.deskboard-form input[type="checkbox"] {
+    accent-color: #34483D;
+    margin-right: 8px;
+}
+
+.deskboard-form #id_products > div {
+    padding: 8px 0;
+}
+
+.deskboard-form .form-control:focus {
+    border-color: #A8B5A2;
+    box-shadow: 0 0 0 0.2rem rgba(168, 181, 162, 0.25);
+}
+
+@media (max-width: 576px) {
+    .deskboard-card,
+    .deskboard-form {
+        padding: 20px;
+    }
+}

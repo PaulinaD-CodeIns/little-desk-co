@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My DeskBoards | The Little Desk Co.{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <p class="eyebrow">Your personal collections</p>
+            <h1>My DeskBoards</h1>
+            <p>Create little collections for your ideal workspace.</p>
+        </div>
+
+        <a href="{% url 'create_board' %}" class="btn btn-brand">
+            Create a DeskBoard
+        </a>
+    </div>
+
+    {% if boards %}
+        <div class="row g-4">
+            {% for board in boards %}
+                <div class="col-md-6 col-lg-4">
+                    <article class="deskboard-card h-100">
+
+                        <h2 class="h4">{{ board.title }}</h2>
+
+                        <p>{{ board.description|truncatewords:25 }}</p>
+
+                        <p class="text-muted">
+                            {{ board.products.count }} product{{ board.products.count|pluralize }}
+                        </p>
+
+                        <p class="small text-muted">
+                            Updated {{ board.updated_at|date:"d M Y" }}
+                        </p>
+
+                        <a href="{% url 'board_detail' board.id %}"
+                           class="btn btn-brand">
+                            View DeskBoard
+                        </a>
+
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="deskboard-card text-center py-5">
+            <h2 class="h4">A little space for your ideas</h2>
+            <p>You haven't created any DeskBoards yet.</p>
+
+            <a href="{% url 'create_board' %}" class="btn btn-brand">
+                Create your first DeskBoard
+            </a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}
