@@ -123,14 +123,14 @@
                         <span>£{{ total|floatformat:2 }}</span>
                     </div>
 
-                    <button type="button"
-                            class="btn btn-brand w-100"
-                            disabled>
+                    <!-- Proceed to checkout -->
+                    <a href="{% url 'checkout' %}"
+                       class="btn btn-brand w-100">
                         Proceed to checkout
-                    </button>
+                    </a>
 
                     <p class="small text-muted mt-3 mb-0">
-                        Checkout coming soon.
+                        Free UK delivery and secure payment.
                     </p>
 
                 </div>

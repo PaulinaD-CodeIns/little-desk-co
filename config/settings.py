@@ -30,17 +30,34 @@ SECRET_KEY = os.environ['SECRET_KEY']
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
+# Allowed hosts and trusted origins
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
+CSRF_TRUSTED_ORIGINS = []
+
+# Local development origins
+if DEBUG:
+    CSRF_TRUSTED_ORIGINS += [
+        'http://localhost:8000',
+        'http://127.0.0.1:8000',
+    ]
+
+# GitHub Codespaces configuration
 if os.getenv('CODESPACE_NAME'):
     codespace_host = (
         f"{os.environ['CODESPACE_NAME']}-8000."
         f"{os.environ['GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN']}"
     )
-    ALLOWED_HOSTS.append(codespace_host)
-    CSRF_TRUSTED_ORIGINS = [f'https://{codespace_host}']
 
+    ALLOWED_HOSTS.append(codespace_host)
+    CSRF_TRUSTED_ORIGINS.append(f'https://{codespace_host}')
+
+# Additional deployment hosts and origins
 ALLOWED_HOSTS += os.getenv('ALLOWED_HOSTS', '').split()
+
+CSRF_TRUSTED_ORIGINS += os.getenv(
+    'CSRF_TRUSTED_ORIGINS', ''
+).split()
 
 
 # Application definition
@@ -166,3 +183,6 @@ LOGOUT_REDIRECT_URL = 'home'
 STRIPE_PUBLIC_KEY = os.getenv('STRIPE_PUBLIC_KEY', '')
 STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY', '')
 STRIPE_CURRENCY = 'gbp'
+
+# Website URL for payment redirects
+SITE_URL = os.getenv('SITE_URL', '').rstrip('/')
