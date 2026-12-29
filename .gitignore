@@ -1,3 +1,5 @@
+# From Code Institute Template
+
 core.Microsoft*
 core.mongo*
 core.python*
@@ -7,3 +9,28 @@ __pycache__/
 node_modules/
 .github/
 cloudinary_python.txt
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Local Django database
+db.sqlite3
+db.sqlite3-journal
+
+# Collected static files and local media
+staticfiles/
+media/
+
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Operating system files
+.DS_Store
