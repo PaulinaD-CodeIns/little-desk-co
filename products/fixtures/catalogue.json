@@ -1,0 +1,134 @@
+[
+{
+    "model": "products.category",
+    "pk": 1,
+    "fields": {
+        "name": "Notebooks"
+    }
+},
+{
+    "model": "products.category",
+    "pk": 2,
+    "fields": {
+        "name": "Planners"
+    }
+},
+{
+    "model": "products.category",
+    "pk": 3,
+    "fields": {
+        "name": "Pens & Writing"
+    }
+},
+{
+    "model": "products.category",
+    "pk": 4,
+    "fields": {
+        "name": "Desk Accessories"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 1,
+    "fields": {
+        "category": 1,
+        "name": "The Everyday Notebook",
+        "description": "A minimalist A5 lined notebook for everyday thoughts, notes and ideas.",
+        "price": "8.99",
+        "image": "images/everyday-notebook.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:49:40.392Z"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 2,
+    "fields": {
+        "category": 1,
+        "name": "The Creative Notebook",
+        "description": "A dotted A5 notebook designed for journalling, sketching and creative planning.",
+        "price": "10.99",
+        "image": "images/creative-notebook.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:51:05.070Z"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 3,
+    "fields": {
+        "category": 2,
+        "name": "The Weekly Planner",
+        "description": "An undated weekly planner to organise appointments, priorities and everyday tasks.",
+        "price": "12.99",
+        "image": "images/weekly-planner.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:52:04.421Z"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 4,
+    "fields": {
+        "category": 2,
+        "name": "The Daily Focus Pad",
+        "description": "A daily planning pad for setting priorities and keeping track of your to-do list.",
+        "price": "6.99",
+        "image": "images/daily-focus-pad.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:52:41.750Z"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 5,
+    "fields": {
+        "category": 3,
+        "name": "The Everyday Pen Set",
+        "description": "A set of three smooth black ink pens in neutral colours.",
+        "price": "5.99",
+        "image": "images/everyday-pen-set.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:53:15.658Z"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 6,
+    "fields": {
+        "category": 3,
+        "name": "The Pastel Highlighter Set",
+        "description": "Five soft pastel highlighters for colour-coding notes and organising ideas.",
+        "price": "7.99",
+        "image": "images/pastel-highlighters.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:53:50.041Z"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 7,
+    "fields": {
+        "category": 4,
+        "name": "The Minimal Desk Organiser",
+        "description": "A simple desk organiser to keep everyday stationery tidy and within reach.",
+        "price": "14.99",
+        "image": "images/desk-organiser.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:54:25.316Z"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 8,
+    "fields": {
+        "category": 4,
+        "name": "The Sticky Note Collection",
+        "description": "A collection of neutral-toned sticky notes for reminders, lists and quick ideas.",
+        "price": "4.99",
+        "image": "images/sticky-notes.jpg",
+        "is_available": true,
+        "created_at": "2026-12-29T16:54:52.722Z"
+    }
+}
+]
