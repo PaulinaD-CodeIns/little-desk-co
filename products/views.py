@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Category, Product
+from django.db.models import Avg
 
 
 def home(request):
@@ -37,13 +38,35 @@ def product_list(request):
 
 
 def product_detail(request, product_id):
-    """Display an individual available product."""
     product = get_object_or_404(
-        Product, pk=product_id, is_available=True
+        Product,
+        pk=product_id,
+        is_available=True
     )
+
+    reviews = product.reviews.select_related('user').all()
+
+    average_rating = reviews.aggregate(
+        average=Avg('rating')
+    )['average']
+
+    user_review = None
+
+    if request.user.is_authenticated:
+        user_review = reviews.filter(
+            user=request.user
+        ).first()
 
     context = {
         'product': product,
+        'reviews': reviews,
+        'average_rating': average_rating,
+        'review_count': reviews.count(),
+        'user_review': user_review,
     }
 
-    return render(request, 'products/product_detail.html', context)
+    return render(
+        request,
+        'products/product_detail.html',
+        context
+    )

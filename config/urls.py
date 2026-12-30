@@ -11,4 +11,5 @@ urlpatterns = [
     path('basket/', include('basket.urls')),
     path('checkout/', include('checkout.urls')),
     path('boards/', include('boards.urls')),
+    path('reviews/', include('reviews.urls')),
 ]

@@ -1,51 +1,57 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}{{ product.name }}{% endblock %}
+{% block title %}{{ product.name }} | The Little Desk Co.{% endblock %}
 
 {% block content %}
-
 <section class="container py-5">
 
-    <a href="{% url 'product_list' %}"
-       class="d-inline-block mb-4">
+    <a href="{% url 'product_list' %}" class="d-inline-block mb-4">
         &larr; Back to shop
     </a>
 
     <div class="row g-5 align-items-center">
 
-        <!-- Product image -->
         <div class="col-md-6">
+
             <div class="product-placeholder detail-placeholder">
                 The Little Desk Co.
             </div>
+
         </div>
 
-        <!-- Product information -->
         <div class="col-md-6">
 
             <p class="eyebrow">{{ product.category.name }}</p>
 
-            <h1 class="mb-3">{{ product.name }}</h1>
+            <h1>{{ product.name }}</h1>
 
-            <p class="fs-3 fw-bold">
-                £{{ product.price }}
+            {% if review_count %}
+                <p>
+                    <span class="review-stars" aria-hidden="true">
+                        &#9733;
+                    </span>
+                    {{ average_rating|floatformat:1 }} out of 5
+                    ({{ review_count }} review{{ review_count|pluralize }})
+                </p>
+            {% endif %}
+
+            <p class="fs-3 fw-semibold">
+                £{{ product.price|floatformat:2 }}
             </p>
 
-            <p class="mb-4">
-                {{ product.description }}
-            </p>
+            <p>{{ product.description }}</p>
 
             <p class="text-success">In stock</p>
 
-            <!-- Add to basket form -->
             <form method="POST"
-                  action="{% url 'add_to_basket' product.id %}"
-                  class="mt-4">
+                  action="{% url 'add_to_basket' product.id %}">
 
                 {% csrf_token %}
 
                 <div class="mb-3">
+
                     <label for="quantity" class="form-label">
                         Quantity
                     </label>
@@ -53,11 +59,12 @@
                     <input type="number"
                            name="quantity"
                            id="quantity"
+                           class="form-control quantity-input"
                            value="1"
                            min="1"
                            max="99"
-                           class="form-control quantity-input"
                            required>
+
                 </div>
 
                 <button type="submit" class="btn btn-brand">
@@ -70,6 +77,117 @@
 
     </div>
 
-</section>
+    <!-- Customer reviews -->
+    <section class="reviews-section mt-5 pt-5">
 
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+            <div>
+                <p class="eyebrow">From our customers</p>
+                <h2>Customer reviews</h2>
+
+                {% if review_count %}
+                    <p>
+                        <span class="review-stars" aria-hidden="true">
+                            &#9733;
+                        </span>
+                        <strong>{{ average_rating|floatformat:1 }} out of 5</strong>
+                        based on {{ review_count }} review{{ review_count|pluralize }}
+                    </p>
+                {% else %}
+                    <p>Be the first to review this product.</p>
+                {% endif %}
+            </div>
+
+            {% if user.is_authenticated %}
+
+                {% if not user_review %}
+                    <a href="{% url 'create_review' product.id %}"
+                       class="btn btn-brand">
+                        Write a review
+                    </a>
+                {% endif %}
+
+            {% else %}
+
+                <a href="{% url 'login' %}?next={{ request.path|urlencode }}"
+                   class="btn btn-brand">
+                    Log in to write a review
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% for review in reviews %}
+
+            <article class="review-card mb-3">
+
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+
+                    <div>
+
+                        <p class="review-stars mb-1">
+                            <span aria-hidden="true">
+                                {% for star in "12345" %}
+                                    {% if forloop.counter <= review.rating %}
+                                        &#9733;
+                                    {% else %}
+                                        &#9734;
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+
+                            <span class="visually-hidden">
+                                {{ review.rating }} out of 5 stars
+                            </span>
+                        </p>
+
+                        <h3 class="h6">{{ review.user.username }}</h3>
+
+                    </div>
+
+                    <p class="small text-muted">
+                        {{ review.created_at|date:"d M Y" }}
+                    </p>
+
+                </div>
+
+                <p class="review-comment">
+                    {{ review.comment|linebreaksbr }}
+                </p>
+
+                {% if user == review.user %}
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <a href="{% url 'edit_review' review.id %}"
+                           class="btn btn-outline-secondary btn-sm">
+                            Edit review
+                        </a>
+
+                        <a href="{% url 'delete_review' review.id %}"
+                           class="btn btn-outline-danger btn-sm">
+                            Delete review
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="review-card">
+                <p class="mb-0">
+                    No reviews yet. We'd love to hear what you think!
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</section>
 {% endblock %}

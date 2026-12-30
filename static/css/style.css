@@ -398,3 +398,32 @@ a {
         padding: 20px;
     }
 }
+
+/* Product reviews */
+
+.reviews-section {
+    border-top: 1px solid #DCCDBD;
+}
+
+.review-card {
+    background-color: #F8F5EF;
+    border: 1px solid #DCCDBD;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.review-stars {
+    color: #946B24;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+}
+
+.review-comment {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+    .review-card {
+        padding: 20px;
+    }
+}
