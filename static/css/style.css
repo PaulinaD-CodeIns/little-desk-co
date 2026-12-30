@@ -780,3 +780,62 @@ a {
         margin-top: 25px;
     }
 }
+
+/* Custom 404 error page */
+
+.error-section {
+    background-color: #F8F5EF;
+    padding: 80px 0;
+}
+
+.error-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 50px 30px;
+}
+
+.error-code {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #34483D;
+    margin-bottom: 25px;
+}
+
+.error-card h1 {
+    margin-bottom: 20px;
+}
+
+.error-description {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
+}
+
+.error-card .btn-outline-brand {
+    color: #34483D;
+    border: 1px solid #34483D;
+    border-radius: 4px;
+    padding: 12px 25px;
+}
+
+.error-card .btn-outline-brand:hover {
+    background-color: #34483D;
+    color: #FFFFFF;
+}
+
+.error-card a:focus-visible {
+    outline: 3px solid #34483D;
+    outline-offset: 4px;
+}
+
+@media (max-width: 576px) {
+    .error-section {
+        padding: 40px 0;
+    }
+
+    .error-card {
+        padding: 30px 15px;
+    }
+}

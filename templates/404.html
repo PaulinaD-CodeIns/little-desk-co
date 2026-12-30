@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found{% endblock %}
+
+{% block content %}
+<section class="error-section">
+    <div class="container">
+        <div class="error-card text-center">
+
+            <p class="error-code" aria-hidden="true">404</p>
+
+            <p class="eyebrow">A little detour</p>
+
+            <h1>Looks like we've lost a page.</h1>
+
+            <p class="error-description">
+                The page you're looking for may have been moved,
+                removed or never existed. Let's get you back to
+                the little things that brighten your workday.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="{% url 'home' %}" class="btn btn-brand">
+                    Back to Home
+                </a>
+
+                <a href="{% url 'product_list' %}"
+                   class="btn btn-outline-brand">
+                    Continue Shopping
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
