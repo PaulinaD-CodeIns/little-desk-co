@@ -2,7 +2,15 @@ from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
 from django.conf import settings
+from django.contrib.sitemaps.views import sitemap
 from products.views import home, contact
+from products.sitemaps import StaticViewSitemap, ProductSitemap
+
+
+sitemaps = {
+    'static': StaticViewSitemap,
+    'products': ProductSitemap,
+}
 
 
 urlpatterns = [
@@ -26,5 +34,11 @@ urlpatterns = [
             },
         ),
         name='robots_txt',
+    ),
+    path(
+        'sitemap.xml',
+        sitemap,
+        {'sitemaps': sitemaps},
+        name='sitemap',
     ),
 ]
