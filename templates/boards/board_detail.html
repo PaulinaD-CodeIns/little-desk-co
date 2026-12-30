@@ -68,7 +68,7 @@
                         {% if product.image %}
 
                             <img src="{% static product.image %}"
-                                 alt="{{ product.name }}"
+                                 alt="{{ product.image_alt|default:product.name }}"
                                  class="product-image"
                                  loading="lazy">
 

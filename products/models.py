@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Category(models.Model):
     """Represents a category of stationery products."""
 
@@ -24,6 +25,14 @@ class Product(models.Model):
     description = models.TextField()
     price = models.DecimalField(max_digits=8, decimal_places=2)
     image = models.CharField(max_length=255, blank=True)
+    image_alt = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text=(
+            'Describe the appearance of the product image '
+            'for customers using screen readers.'
+        )
+    )
     is_available = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

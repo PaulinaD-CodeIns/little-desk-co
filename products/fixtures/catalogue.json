@@ -36,6 +36,7 @@
         "description": "A minimalist A5 lined notebook for everyday thoughts, notes and ideas.",
         "price": "8.99",
         "image": "images/everyday-notebook.jpg",
+        "image_alt": "Sage green linen notebook with a cream label, elastic closure and ribbon bookmark.",
         "is_available": true,
         "created_at": "2026-12-29T16:49:40.392Z"
     }
@@ -49,6 +50,7 @@
         "description": "A dotted A5 notebook designed for journalling, sketching and creative planning.",
         "price": "10.99",
         "image": "images/creative-notebook.jpg",
+        "image_alt": "Cream linen notebook with a botanical label, elastic closure and ribbon bookmark.",
         "is_available": true,
         "created_at": "2026-12-29T16:51:05.070Z"
     }
@@ -62,6 +64,7 @@
         "description": "An undated weekly planner to organise appointments, priorities and everyday tasks.",
         "price": "12.99",
         "image": "images/weekly-planner.jpg",
+        "image_alt": "Cream spiral-bound weekly planner with seven daily columns, priorities and notes sections.",
         "is_available": true,
         "created_at": "2026-12-29T16:52:04.421Z"
     }
@@ -75,6 +78,7 @@
         "description": "A daily planning pad for setting priorities and keeping track of your to-do list.",
         "price": "6.99",
         "image": "images/daily-focus-pad.jpg",
+        "image_alt": "Cream daily planning pad with sage green binding and sections for priorities, tasks, focus and notes.",
         "is_available": true,
         "created_at": "2026-12-29T16:52:41.750Z"
     }
@@ -88,6 +92,7 @@
         "description": "A set of three smooth black ink pens in neutral colours.",
         "price": "5.99",
         "image": "images/everyday-pen-set.jpg",
+        "image_alt": "Three forest green, sage green and cream pens with gold-coloured detailing.",
         "is_available": true,
         "created_at": "2026-12-29T16:53:15.658Z"
     }
@@ -101,6 +106,7 @@
         "description": "Five soft pastel highlighters for colour-coding notes and organising ideas.",
         "price": "7.99",
         "image": "images/pastel-highlighters.jpg",
+        "image_alt": "Five pastel highlighters in green, pink, yellow, lavender and blue.",
         "is_available": true,
         "created_at": "2026-12-29T16:53:50.041Z"
     }
@@ -114,6 +120,7 @@
         "description": "A simple desk organiser to keep everyday stationery tidy and within reach.",
         "price": "14.99",
         "image": "images/desk-organiser.jpg",
+        "image_alt": "Sage green desk organiser with six storage compartments.",
         "is_available": true,
         "created_at": "2026-12-29T16:54:25.316Z"
     }
@@ -127,6 +134,7 @@
         "description": "A collection of neutral-toned sticky notes for reminders, lists and quick ideas.",
         "price": "4.99",
         "image": "images/sticky-notes.jpg",
+        "image_alt": "Stack of pastel sticky note pads in sage, pink, yellow, lavender and blue.",
         "is_available": true,
         "created_at": "2026-12-29T16:54:52.722Z"
     }
