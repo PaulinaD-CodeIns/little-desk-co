@@ -1,50 +1,130 @@
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Home | The Little Desk Co.{% endblock %}
 
 {% block content %}
 
 <!-- Hero section -->
 <section class="hero-section">
     <div class="container">
-        <div class="row align-items-center justify-content-center">
-            <div class="col-lg-8 text-center">
+        <div class="row align-items-center g-5">
 
-                <p class="eyebrow">Everyday essentials</p>
+            <div class="col-lg-6">
 
-                <h1>Little things for brighter workdays.</h1>
-
-                <p class="lead mb-4">
-                    Thoughtful stationery for organised minds,
-                    creative spaces and everyday inspiration.
+                <p class="eyebrow">
+                    Thoughtfully chosen stationery
                 </p>
 
-                <a href="{% url 'product_list' %}" class="btn btn-brand"></a>
-                    Shop the collection
+                <h1 class="mb-4">
+                    Little things for brighter workdays.
+                </h1>
+
+                <p class="hero-description mb-4">
+                    Discover thoughtfully selected notebooks, planners
+                    and desk essentials to bring a little organisation,
+                    creativity and joy to your everyday routine.
+                </p>
+
+                <a href="{% url 'product_list' %}"
+                   class="btn btn-brand">
+                    Explore the shop
                 </a>
 
             </div>
+
+            <div class="col-lg-6">
+
+                <img src="{% static 'images/frontpage.jpeg' %}"
+                     alt="The Little Desk Co. stationery collection"
+                     class="hero-image"
+                     fetchpriority="high">
+
+            </div>
+
         </div>
     </div>
 </section>
 
-<!-- Product categories -->
-<section class="category-section" id="shop">
+<!-- Shop by category -->
+<section class="category-section">
     <div class="container">
 
-        <h2 class="text-center mb-5">Shop by category</h2>
+        <div class="text-center mb-5">
+
+            <p class="eyebrow">Find your everyday essentials</p>
+
+            <h2>Shop by category</h2>
+
+            <p>
+                Little essentials for every kind of workday.
+            </p>
+
+        </div>
 
         <div class="row g-4">
 
             {% for category in categories %}
+
                 <div class="col-6 col-lg-3">
+
                     <a href="{% url 'product_list' %}?category={{ category.id }}"
                        class="category-link">
-                        <div class="category-card">
-                            <h3 class="h5">{{ category.name }}</h3>
-                        </div>
+
+                        <article class="category-card">
+
+                            {% if category.name == 'Notebooks' %}
+
+                                <img src="{% static 'images/notebookscover.jpeg' %}"
+                                     alt="Minimalist notebooks with neutral-toned covers set in example workspace"
+                                     class="category-image"
+                                     loading="lazy">
+
+                            {% elif category.name == 'Planners' %}
+
+                                <img src="{% static 'images/plannerscover.jpeg' %}"
+                                alt="Cream weekly planner pad with a sage green header, weekday columns and priority checklist"
+                                class="category-image"
+                                loading="lazy">
+
+                            {% elif category.name == 'Pens & Writing' %}
+
+                                <img src="{% static 'images/pencover.jpeg' %}"
+                                     alt="Elegant writing pens in muted neutral colours"
+                                     class="category-image"
+                                     loading="lazy">
+
+                            {% elif category.name == 'Desk Accessories' %}
+
+                                <img src="{% static 'images/accessoriescover.jpeg' %}"
+                                     alt="Minimalist desk accessory with personal items positioned inside"
+                                     class="category-image"
+                                     loading="lazy">
+
+                            {% else %}
+
+                                <div class="product-placeholder">
+                                    The Little Desk Co.
+                                </div>
+
+                            {% endif %}
+
+                            <div class="category-card-content">
+
+                                <h3>{{ category.name }}</h3>
+
+                                <span class="category-shop-link">
+                                    Shop collection &rarr;
+                                </span>
+
+                            </div>
+
+                        </article>
+
                     </a>
+
                 </div>
+
             {% endfor %}
 
         </div>
@@ -52,18 +132,36 @@
     </div>
 </section>
 
-<!-- About the business -->
+<!-- About section -->
 <section class="about-section" id="about">
     <div class="container text-center">
 
-        <h2 class="mb-4">Make space for inspiration.</h2>
+        <div class="about-content mx-auto">
 
-        <p class="mx-auto" style="max-width: 650px;">
-            At The Little Desk Co., we believe the little things
-            make a big difference. Our thoughtfully chosen stationery
-            brings simplicity, creativity and organisation to your
-            everyday workspace.
-        </p>
+            <p class="eyebrow">A little about us</p>
+
+            <h2 class="mb-4">
+                Small details. Brighter days.
+            </h2>
+
+            <p>
+                At The Little Desk Co., we believe that the little
+                things can make a big difference to your everyday life.
+            </p>
+
+            <p>
+                Our collection brings together practical, beautiful
+                stationery designed to help you feel organised,
+                inspired and ready for whatever the day brings.
+            </p>
+
+            <p class="mb-0">
+                Whether you're studying, working from home or simply
+                making space for your thoughts, there's a little
+                something here for you.
+            </p>
+
+        </div>
 
     </div>
 </section>

@@ -498,3 +498,173 @@ a {
     background-color: #F8F5EF;
     border-radius: 4px;
 }
+
+/* =========================================
+   Homepage photography and responsive layout
+   ========================================= */
+
+/* Hero section */
+
+.hero-section {
+    background-color: #F8F5EF;
+    padding: 80px 0;
+}
+
+.hero-section h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.15;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Category section */
+
+.category-section {
+    background-color: #FFFFFF;
+    padding: 70px 0;
+}
+
+.category-link {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: #34483D;
+}
+
+.category-card {
+    background-color: #F8F5EF;
+    border: 1px solid #DCCDBD;
+    border-radius: 4px;
+    overflow: hidden;
+    padding: 0;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+    background-color: #F8F5EF;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(52, 72, 61, 0.12);
+}
+
+.category-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.category-card-content {
+    padding: 24px 12px;
+}
+
+.category-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.category-shop-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* About section */
+
+.about-content {
+    max-width: 750px;
+}
+
+.about-content p {
+    line-height: 1.8;
+}
+
+/* Accessible keyboard navigation */
+
+.category-link:focus-visible {
+    outline: 3px solid #34483D;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 991.98px) {
+
+    .hero-section {
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 575.98px) {
+
+    .hero-section {
+        padding: 40px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .category-section {
+        padding: 40px 0;
+    }
+
+    .category-card-content {
+        padding: 18px 8px;
+    }
+
+    .category-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .category-shop-link {
+        font-size: 0.8rem;
+    }
+
+    .about-section {
+        padding: 40px 0;
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .category-card,
+    .product-card {
+        transition: none;
+    }
+
+    .category-card:hover,
+    .product-card:hover {
+        transform: none;
+    }
+
+}
