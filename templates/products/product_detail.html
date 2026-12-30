@@ -15,9 +15,15 @@
 
         <div class="col-md-6">
 
-            <div class="product-placeholder detail-placeholder">
-                The Little Desk Co.
-            </div>
+            {% if product.image %}
+                <img src="{% static product.image %}"
+                    alt="{{ product.name }}"
+                    class="product-detail-image">
+            {% else %}
+                <div class="product-placeholder detail-placeholder">
+                    The Little Desk Co.
+                </div>
+            {% endif %}
 
         </div>
 

@@ -44,9 +44,16 @@
                 <article class="card product-card h-100">
 
                     <a href="{% url 'product_detail' product.id %}">
-                        <div class="product-placeholder">
-                            The Little Desk Co.
-                        </div>
+                        {% if product.image %}
+                            <img src="{% static product.image %}"
+                                alt="{{ product.name }}"
+                                class="product-image"
+                                loading="lazy">
+                        {% else %}
+                            <div class="product-placeholder">
+                                The Little Desk Co.
+                            </div>
+                        {% endif %}
                     </a>
 
                     <div class="card-body d-flex flex-column">

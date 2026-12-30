@@ -470,3 +470,31 @@ a {
         padding: 40px 15px;
     }
 }
+
+/* Product photography */
+
+.product-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background-color: #F8F5EF;
+}
+
+.product-detail-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background-color: #F8F5EF;
+    border-radius: 4px;
+}
+
+.basket-product-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background-color: #F8F5EF;
+    border-radius: 4px;
+}
