@@ -1,0 +1,41 @@
+Additional HTML Validation
+Date: 30 December 2026
+Tool: Nu HTML Checker 26.12.22 (fa7043e)
+Environment: Isolated local SQLite database
+Order confirmation: Simulated Stripe response
+
+PASS: Registration
+
+PASS: Login
+
+PASS: Filtered catalogue
+
+PASS: Empty basket
+
+PASS: Populated basket
+
+PASS: Checkout
+
+PASS: Order confirmation
+
+PASS: DeskBoard list
+
+PASS: DeskBoard detail
+
+PASS: DeskBoard creation
+
+PASS: DeskBoard editing
+
+PASS: DeskBoard deletion
+
+PASS: Review creation
+
+PASS: Review editing
+
+PASS: Review deletion
+
+PASS: Product detail with reviews
+
+PASS: Custom 404
+
+Result: 17/17 scenarios with zero validation findings.

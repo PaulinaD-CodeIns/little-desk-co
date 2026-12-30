@@ -8,7 +8,7 @@
     --forest: #34483D;
     --sand: #DCCDBD;
     --charcoal: #292929;
-    --white: #FFFFFF;
+    --white: #FFF;
 }
 
 /* Global styles */
@@ -92,17 +92,6 @@ a {
 
 /* Homepage hero */
 
-.hero-section {
-    background-color: var(--cream);
-    padding: 100px 0;
-}
-
-.hero-section h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    line-height: 1.2;
-    margin-bottom: 25px;
-}
-
 .hero-section p {
     line-height: 1.8;
 }
@@ -114,22 +103,6 @@ a {
     font-weight: 600;
 }
 
-/* Categories */
-
-.category-section {
-    background-color: var(--white);
-    padding: 70px 0;
-}
-
-.category-card {
-    background-color: var(--cream);
-    border: 1px solid var(--sand);
-    padding: 40px 15px;
-    height: 100%;
-    text-align: center;
-    border-radius: 4px;
-}
-
 /* About section */
 
 .about-section {
@@ -139,12 +112,6 @@ a {
 
 /* Footer */
 
-.site-footer {
-    background-color: var(--forest);
-    color: var(--white);
-    padding: 40px 0;
-}
-
 .site-footer h2 {
     color: var(--white);
     font-size: 1.5rem;
@@ -152,7 +119,7 @@ a {
 
 /* Mobile styling */
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .brand-logo {
         width: 180px;
     }
@@ -197,16 +164,6 @@ a {
 
 .detail-placeholder {
     font-size: 2rem;
-}
-
-.category-link {
-    text-decoration: none;
-    display: block;
-    height: 100%;
-}
-
-.category-card:hover {
-    background-color: var(--sage);
 }
 
 /* Authentication forms */
@@ -255,7 +212,7 @@ a {
     font-size: 0.85rem;
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .auth-card {
         padding: 20px;
     }
@@ -295,7 +252,7 @@ a {
     padding: 25px;
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .basket-item {
         padding: 15px;
     }
@@ -328,7 +285,7 @@ a {
 
 .checkout-card .form-control:focus {
     border-color: var(--sage);
-    box-shadow: 0 0 0 3px rgba(168, 181, 162, 0.3);
+    box-shadow: 0 0 0 3px rgb(168 181 162 / 30%);
 }
 
 .confirmation-card {
@@ -349,7 +306,7 @@ a {
     font-size: 2rem;
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .checkout-card,
     .confirmation-card {
         padding: 20px;
@@ -367,7 +324,7 @@ a {
 
 .deskboard-form {
     max-width: 700px;
-    background-color: #ffffff;
+    background-color: #fff;
     border: 1px solid #DCCDBD;
     border-radius: 6px;
     padding: 30px;
@@ -383,16 +340,25 @@ a {
     margin-right: 8px;
 }
 
+/* Form field spacing */
+
+.auth-card form > div,
+.deskboard-form form > div:not(.d-flex) {
+    margin-bottom: 1rem;
+}
+
+/* Django generates this widget ID. */
+/* stylelint-disable-next-line selector-id-pattern */
 .deskboard-form #id_products > div {
     padding: 8px 0;
 }
 
 .deskboard-form .form-control:focus {
     border-color: #A8B5A2;
-    box-shadow: 0 0 0 0.2rem rgba(168, 181, 162, 0.25);
+    box-shadow: 0 0 0 0.2rem rgb(168 181 162 / 25%);
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .deskboard-card,
     .deskboard-form {
         padding: 20px;
@@ -422,7 +388,7 @@ a {
     overflow-wrap: anywhere;
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .review-card {
         padding: 20px;
     }
@@ -450,6 +416,8 @@ a {
     max-width: 500px;
 }
 
+/* Newsletter and checkout are separate form components. */
+/* stylelint-disable-next-line no-descending-specificity */
 .newsletter-form .form-control {
     min-height: 48px;
     border: 1px solid #34483D;
@@ -458,14 +426,14 @@ a {
 
 .newsletter-form .form-control:focus {
     border-color: #34483D;
-    box-shadow: 0 0 0 0.2rem rgba(52, 72, 61, 0.15);
+    box-shadow: 0 0 0 0.2rem rgb(52 72 61 / 15%);
 }
 
 .newsletter-form .btn {
     white-space: nowrap;
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .newsletter-section {
         padding: 40px 15px;
     }
@@ -513,6 +481,7 @@ a {
 .hero-section h1 {
     font-size: clamp(2.5rem, 5vw, 4.5rem);
     line-height: 1.15;
+    margin-bottom: 25px;
 }
 
 .hero-description {
@@ -531,7 +500,7 @@ a {
 /* Category section */
 
 .category-section {
-    background-color: #FFFFFF;
+    background-color: #FFF;
     padding: 70px 0;
 }
 
@@ -557,7 +526,7 @@ a {
 .category-card:hover {
     background-color: #F8F5EF;
     transform: translateY(-4px);
-    box-shadow: 0 6px 16px rgba(52, 72, 61, 0.12);
+    box-shadow: 0 6px 16px rgb(52 72 61 / 12%);
 }
 
 .category-image {
@@ -601,8 +570,7 @@ a {
 
 /* Tablet layout */
 
-@media (max-width: 991.98px) {
-
+@media (width <= 991.98px) {
     .hero-section {
         padding: 60px 0;
         text-align: center;
@@ -617,8 +585,7 @@ a {
 
 /* Mobile layout */
 
-@media (max-width: 575.98px) {
-
+@media (width <= 575.98px) {
     .hero-section {
         padding: 40px 0;
     }
@@ -656,7 +623,6 @@ a {
 /* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-
     .category-card,
     .product-card {
         transition: none;
@@ -684,17 +650,21 @@ a {
     margin-bottom: 15px;
 }
 
+/* Contact and basket links belong to separate components. */
+/* stylelint-disable-next-line no-descending-specificity */
 .contact-card a {
     color: #34483D;
     font-weight: 500;
     text-decoration: underline;
 }
 
+/* Contact hover styling is independent of basket links. */
+/* stylelint-disable-next-line no-descending-specificity */
 .contact-card a:hover {
     color: #292929;
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .contact-card {
         padding: 20px;
     }
@@ -735,17 +705,23 @@ a {
     margin-bottom: 10px;
 }
 
+/* Footer links are independent of basket links. */
+/* stylelint-disable-next-line no-descending-specificity */
 .footer-links a {
     color: #F8F5EF;
     text-decoration: none;
     font-size: 0.9rem;
 }
 
+/* Footer hover styling is component-specific. */
+/* stylelint-disable-next-line no-descending-specificity */
 .footer-links a:hover {
     color: #DCCDBD;
     text-decoration: underline;
 }
 
+/* Footer keyboard focus styling is component-specific. */
+/* stylelint-disable-next-line no-descending-specificity */
 .footer-links a:focus-visible {
     outline: 2px solid #F8F5EF;
     outline-offset: 4px;
@@ -767,7 +743,7 @@ a {
     font-size: 0.8rem;
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
     .site-footer {
         padding: 35px 0 20px;
     }
@@ -822,15 +798,17 @@ a {
 
 .error-card .btn-outline-brand:hover {
     background-color: #34483D;
-    color: #FFFFFF;
+    color: #FFF;
 }
 
+/* Error page keyboard focus styling is component-specific. */
+/* stylelint-disable-next-line no-descending-specificity */
 .error-card a:focus-visible {
     outline: 3px solid #34483D;
     outline-offset: 4px;
 }
 
-@media (max-width: 576px) {
+@media (width <= 576px) {
     .error-section {
         padding: 40px 0;
     }

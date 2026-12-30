@@ -1,0 +1,28 @@
+Public Page HTML Validation
+Date: 30 December 2026
+Tool: Nu HTML Checker 26.12.22 (fa7043e)
+Environment: Heroku production
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/contact/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/1/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/2/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/3/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/4/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/5/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/6/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/7/
+
+PASS: https://little-desk-co-c0839e3bcaa4.herokuapp.com/products/8/
+
+Result: 11/11 pages with zero findings.

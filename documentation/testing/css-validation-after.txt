@@ -1,0 +1,19 @@
+The Little Desk Co. - Final CSS Validation
+Date: 2026-12-30
+Tool: Stylelint 18.3.0
+Configuration: stylelint-config-standard
+File: static/css/style.css
+
+Initial findings: 49
+Automated corrections: 31
+Manual corrections: 10
+Documented targeted exceptions: 8
+
+Exceptions:
+- One Django-generated widget ID.
+- Seven component-specific selector ordering exceptions.
+
+PASS: Zero outstanding Stylelint findings.
+
+The online W3C CSS validator was unavailable.
+Stylelint was used as an alternative validation tool.

@@ -1,0 +1,61 @@
+The Little Desk Co. - Initial CSS Validation
+Date: 2026-12-30
+Tool: Stylelint 18.3.0
+Configuration: stylelint-config-standard
+File: static/css/style.css
+
+
+static/css/style.css
+   11:14  ✖  Expected "#FFFFFF" to be "#FFF"                                                                                                        color-hex-length
+  155:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  258:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  298:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  331:27  ✖  Expected "rgba" to be "rgb"                                                                                                            color-function-alias-notation
+  331:27  ✖  Expected modern color-function notation                                                                                                color-function-notation
+  331:47  ✖  Expected "0.3" to be "30%"                                                                                                             alpha-value-notation
+  352:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  370:23  ✖  Expected "#ffffff" to be "#fff"                                                                                                        color-hex-length
+  386:17  ✖  Expected id selector "#id_products" to be kebab-case                                                                                   selector-id-pattern
+  392:30  ✖  Expected "rgba" to be "rgb"                                                                                                            color-function-alias-notation
+  392:30  ✖  Expected modern color-function notation                                                                                                color-function-notation
+  392:50  ✖  Expected "0.25" to be "25%"                                                                                                            alpha-value-notation
+  395:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  404:1   ✖  Expected selector ".auth-card form > div" to come before selector ".deskboard-form #id_products > div", at line 386                    no-descending-specificity
+  405:1   ✖  Expected selector ".deskboard-form form > div:not(.d-flex)" to come before selector ".deskboard-form #id_products > div", at line 386  no-descending-specificity
+  432:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  460:1   ✖  Expected selector ".newsletter-form .form-control" to come before selector ".checkout-card .form-control:focus", at line 329           no-descending-specificity
+  468:30  ✖  Expected "rgba" to be "rgb"                                                                                                            color-function-alias-notation
+  468:30  ✖  Expected modern color-function notation                                                                                                color-function-notation
+  468:47  ✖  Expected "0.15" to be "15%"                                                                                                            alpha-value-notation
+  475:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  515:1   ✖  Duplicate selector ".hero-section", first used at line 95                                                                              no-duplicate-selectors
+  520:1   ✖  Duplicate selector ".hero-section h1", first used at line 100                                                                          no-duplicate-selectors
+  540:1   ✖  Duplicate selector ".category-section", first used at line 119                                                                         no-duplicate-selectors
+  541:23  ✖  Expected "#FFFFFF" to be "#FFF"                                                                                                        color-hex-length
+  545:1   ✖  Duplicate selector ".category-link", first used at line 202                                                                            no-duplicate-selectors
+  552:1   ✖  Expected selector ".category-card" to come before selector ".category-card:hover", at line 208                                         no-descending-specificity
+  552:1   ✖  Duplicate selector ".category-card", first used at line 124                                                                            no-duplicate-selectors
+  564:1   ✖  Duplicate selector ".category-card:hover", first used at line 208                                                                      no-duplicate-selectors
+  567:28  ✖  Expected "rgba" to be "rgb"                                                                                                            color-function-alias-notation
+  567:28  ✖  Expected modern color-function notation                                                                                                color-function-notation
+  567:45  ✖  Expected "0.12" to be "12%"                                                                                                            alpha-value-notation
+  611:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  613:5   ✖  Expected no empty line before rule                                                                                                     rule-empty-line-before
+  627:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  629:5   ✖  Expected no empty line before rule                                                                                                     rule-empty-line-before
+  667:5   ✖  Expected no empty line before rule                                                                                                     rule-empty-line-before
+  694:1   ✖  Expected selector ".contact-card a" to come before selector ".basket-item h2 a", at line 277                                           no-descending-specificity
+  700:1   ✖  Expected selector ".contact-card a:hover" to come before selector ".basket-item h2 a:hover", at line 281                               no-descending-specificity
+  704:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  712:1   ✖  Duplicate selector ".site-footer", first used at line 142                                                                              no-duplicate-selectors
+  745:1   ✖  Expected selector ".footer-links a" to come before selector ".basket-item h2 a", at line 277                                           no-descending-specificity
+  751:1   ✖  Expected selector ".footer-links a:hover" to come before selector ".basket-item h2 a:hover", at line 281                               no-descending-specificity
+  756:1   ✖  Expected selector ".footer-links a:focus-visible" to come before selector ".basket-item h2 a:hover", at line 281                       no-descending-specificity
+  777:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+  832:12  ✖  Expected "#FFFFFF" to be "#FFF"                                                                                                        color-hex-length
+  835:1   ✖  Expected selector ".error-card a:focus-visible" to come before selector ".basket-item h2 a:hover", at line 281                         no-descending-specificity
+  840:8   ✖  Expected "context" media feature range notation                                                                                        media-feature-range-notation
+
+✖ 49 problems (49 errors, 0 warnings)
+  31 errors potentially fixable with the "--fix" option.
+

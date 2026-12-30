@@ -1,0 +1,47 @@
+Additional HTML Validation
+Date: 30 December 2026
+Tool: Nu HTML Checker 26.12.22 (fa7043e)
+Environment: Isolated local SQLite database
+Order confirmation: Simulated Stripe response
+
+REVIEW REQUIRED: Registration
+"file:/tmp/little-desk-validation/registration.html":148.57-148.60: error: End tag “p” implied, but there were open elements.
+"file:/tmp/little-desk-validation/registration.html":148.7-148.56: error: Unclosed element “span”.
+"file:/tmp/little-desk-validation/registration.html":148.309-148.315: error: Stray end tag “span”.
+"file:/tmp/little-desk-validation/registration.html":151.3-151.6: error: No “p” element in scope but a “p” end tag seen.
+
+PASS: Login
+
+PASS: Filtered catalogue
+
+PASS: Empty basket
+
+PASS: Populated basket
+
+PASS: Checkout
+
+PASS: Order confirmation
+
+PASS: DeskBoard list
+
+PASS: DeskBoard detail
+
+REVIEW REQUIRED: DeskBoard creation
+"file:/tmp/little-desk-validation/deskboard-creation.html":194.3-194.6: error: No “p” element in scope but a “p” end tag seen.
+
+REVIEW REQUIRED: DeskBoard editing
+"file:/tmp/little-desk-validation/deskboard-editing.html":194.3-194.6: error: No “p” element in scope but a “p” end tag seen.
+
+PASS: DeskBoard deletion
+
+PASS: Review creation
+
+PASS: Review editing
+
+PASS: Review deletion
+
+PASS: Product detail with reviews
+
+PASS: Custom 404
+
+Result: 14/17 scenarios with zero validation findings.
