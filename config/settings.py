@@ -186,3 +186,21 @@ STRIPE_CURRENCY = 'gbp'
 
 # Website URL for payment redirects
 SITE_URL = os.getenv('SITE_URL', '').rstrip('/')
+
+# Production security settings
+IS_PRODUCTION = os.getenv('IS_PRODUCTION', 'False').lower() == 'true'
+
+if IS_PRODUCTION:
+    DEBUG = False
+
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https',
+    )
+
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_CONTENT_TYPE_NOSNIFF = True
