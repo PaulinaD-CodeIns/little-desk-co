@@ -7,6 +7,7 @@ class ProductReviewForm(forms.ModelForm):
     """Allow customers to submit and edit product reviews."""
 
     rating = forms.TypedChoiceField(
+        label='Your rating',
         choices=[
             (5, '5 stars - Excellent'),
             (4, '4 stars - Very good'),
@@ -25,7 +26,6 @@ class ProductReviewForm(forms.ModelForm):
         fields = ['rating', 'comment']
 
         labels = {
-            'rating': 'Your rating',
             'comment': 'Your review',
         }
 
