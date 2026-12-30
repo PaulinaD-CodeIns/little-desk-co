@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /accounts/
+Disallow: /basket/
+Disallow: /checkout/
+Disallow: /boards/
+Disallow: /reviews/
+Disallow: /newsletter/
+
+Sitemap: {{ sitemap_url }}
