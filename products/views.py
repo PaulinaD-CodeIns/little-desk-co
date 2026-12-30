@@ -71,5 +71,6 @@ def product_detail(request, product_id):
         context
     )
 
+
 def contact(request):
     return render(request, 'contact.html')

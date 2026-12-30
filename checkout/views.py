@@ -129,7 +129,6 @@ def checkout(request):
                 )
 
             except stripe.StripeError:
-            
 
                 messages.error(
                     request,

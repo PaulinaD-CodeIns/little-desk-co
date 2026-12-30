@@ -1,0 +1,51 @@
+accounts/admin.py:1:1: F401 'django.contrib.admin' imported but unused
+accounts/forms.py:24:21: W292 no newline at end of file
+accounts/models.py:1:1: F401 'django.db.models' imported but unused
+accounts/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+accounts/urls.py:22:2: W292 no newline at end of file
+basket/admin.py:1:1: F401 'django.contrib.admin' imported but unused
+basket/context_processors.py:9:6: W292 no newline at end of file
+basket/models.py:1:1: F401 'django.db.models' imported but unused
+basket/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+basket/urls.py:25:2: W292 no newline at end of file
+basket/views.py:129:35: W292 no newline at end of file
+boards/admin.py:17:51: W292 no newline at end of file
+boards/forms.py:40:10: W292 no newline at end of file
+boards/models.py:29:26: W292 no newline at end of file
+boards/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+boards/urls.py:12:2: W292 no newline at end of file
+boards/views.py:134:6: W292 no newline at end of file
+checkout/admin.py:58:21: W292 no newline at end of file
+checkout/forms.py:34:57: W292 no newline at end of file
+checkout/models.py:99:56: W292 no newline at end of file
+checkout/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+checkout/urls.py:20:2: W292 no newline at end of file
+checkout/views.py:132:1: W293 blank line contains whitespace
+checkout/views.py:134:17: E303 too many blank lines (2)
+checkout/views.py:246:35: W292 no newline at end of file
+config/settings.py:133:80: E501 line too long (91 > 79 characters)
+config/settings.py:136:80: E501 line too long (81 > 79 characters)
+config/settings.py:139:80: E501 line too long (82 > 79 characters)
+config/settings.py:142:80: E501 line too long (83 > 79 characters)
+config/settings.py:206:39: W292 no newline at end of file
+config/urls.py:44:2: W292 no newline at end of file
+newsletter/admin.py:23:41: W292 no newline at end of file
+newsletter/forms.py:31:21: W292 no newline at end of file
+newsletter/models.py:19:26: W292 no newline at end of file
+newsletter/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+newsletter/urls.py:12:2: W292 no newline at end of file
+newsletter/views.py:36:28: W292 no newline at end of file
+products/admin.py:14:44: W292 no newline at end of file
+products/models.py:40:25: W292 no newline at end of file
+products/sitemaps.py:50:10: W292 no newline at end of file
+products/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+products/urls.py:12:2: W292 no newline at end of file
+products/views.py:74:1: E302 expected 2 blank lines, found 1
+products/views.py:75:43: W292 no newline at end of file
+reviews/admin.py:20:51: W292 no newline at end of file
+reviews/forms.py:39:10: W292 no newline at end of file
+reviews/models.py:46:56: W292 no newline at end of file
+reviews/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+reviews/urls.py:22:2: W292 no newline at end of file
+reviews/views.py:54:80: E501 line too long (93 > 79 characters)
+reviews/views.py:166:6: W292 no newline at end of file

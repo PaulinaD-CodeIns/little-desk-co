@@ -51,7 +51,8 @@ def create_review(request, product_id):
             except IntegrityError:
                 messages.warning(
                     request,
-                    'Unable to save this review. You may have already reviewed this product.'
+                    'Unable to save this review. '
+                    'You may have already reviewed this product.'
                 )
 
                 return redirect(
