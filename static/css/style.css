@@ -427,3 +427,46 @@ a {
         padding: 20px;
     }
 }
+
+/* Newsletter signup */
+
+.newsletter-section {
+    background-color: #A8B5A2;
+    color: #34483D;
+    padding: 60px 20px;
+}
+
+.newsletter-section h2 {
+    color: #34483D;
+    margin-bottom: 15px;
+}
+
+.newsletter-description {
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+
+.newsletter-form {
+    max-width: 500px;
+}
+
+.newsletter-form .form-control {
+    min-height: 48px;
+    border: 1px solid #34483D;
+    border-radius: 4px;
+}
+
+.newsletter-form .form-control:focus {
+    border-color: #34483D;
+    box-shadow: 0 0 0 0.2rem rgba(52, 72, 61, 0.15);
+}
+
+.newsletter-form .btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .newsletter-section {
+        padding: 40px 15px;
+    }
+}

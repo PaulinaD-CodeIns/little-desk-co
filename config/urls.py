@@ -12,4 +12,5 @@ urlpatterns = [
     path('checkout/', include('checkout.urls')),
     path('boards/', include('boards.urls')),
     path('reviews/', include('reviews.urls')),
+    path('newsletter/', include('newsletter.urls')),
 ]
