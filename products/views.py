@@ -70,3 +70,6 @@ def product_detail(request, product_id):
         'products/product_detail.html',
         context
     )
+
+def contact(request):
+    return render(request, 'contact.html')

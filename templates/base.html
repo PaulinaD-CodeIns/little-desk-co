@@ -205,18 +205,111 @@
     </section>
 
     <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container text-center">
+        <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
 
-            <h2>The Little Desk Co.</h2>
+                <!-- Brand information -->
+                <div class="col-12 col-md-4">
+                    <h2 class="footer-brand">The Little Desk Co.</h2>
+                    <p>Little things for brighter workdays.</p>
+                    <p>
+                        Thoughtfully chosen stationery to bring
+                        a little inspiration, organisation and
+                        creativity to your everyday life.
+                    </p>
+                </div>
 
-            <p>Little things for brighter workdays.</p>
+                <!-- Shop navigation -->
+                <div class="col-6 col-md-2">
+                    <h2 class="footer-heading">Explore</h2>
 
-            <p class="small">
-                &copy; {% now "Y" %} The Little Desk Co.
-                | Educational project
-            </p>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="{% url 'home' %}">Home</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'product_list' %}">Shop</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'home' %}#about">About Us</a>
+                        </li>
 
+                        {% if user.is_authenticated %}
+                        <li>
+                            <a href="{% url 'board_list' %}">
+                                My DeskBoards
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- Customer support -->
+                <div class="col-6 col-md-3">
+                    <h2 class="footer-heading">Customer Care</h2>
+
+                    <ul class="footer-links">
+                        <li>
+                            <a href="{% url 'contact' %}">Contact Us</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'contact' %}#order-enquiries">
+                                Order Enquiries
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'contact' %}#delivery-returns">
+                                Delivery &amp; Returns
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social media -->
+                <div class="col-12 col-md-3">
+                    <h2 class="footer-heading">Stay Connected</h2>
+
+                    <ul class="footer-links">
+                        <li>
+                            <a href="https://www.facebook.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                Facebook
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                Instagram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.pinterest.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                Pinterest
+                            </a>
+                        </li>
+                    </ul>
+
+                    <p class="footer-note">
+                        Proposed social media channels.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom text-center">
+                <p class="mb-1">
+                    &copy; {% now "Y" %} The Little Desk Co.
+                </p>
+                <p class="mb-0">
+                    Created for educational purposes.
+                    No real purchases or deliveries are made.
+                </p>
+            </div>
         </div>
     </footer>
 

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | The Little Desk Co.{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <p class="eyebrow">We're here to help</p>
+        <h1>Contact Us</h1>
+        <p class="mx-auto" style="max-width: 600px;">
+            Whether you have a question about your order,
+            our stationery or your shopping experience,
+            we'd love to hear from you.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-md-6">
+            <article class="contact-card h-100">
+                <h2 class="h4">Customer Support</h2>
+                <p>
+                    For general questions or assistance,
+                    contact our customer support team.
+                </p>
+                <p class="fw-bold">
+                    hello@littledeskco.example
+                </p>
+                <p class="small mb-0">
+                    Illustrative email address for this
+                    educational project.
+                </p>
+            </article>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <article class="contact-card h-100">
+                <h2 class="h4" id="order-enquiries">Order Enquiries</h2>
+                <p>
+                    Need help with an existing order?
+                    Please include your order reference
+                    number and the email address used
+                    during checkout.
+                </p>
+                <p class="mb-0">
+                    Never include your payment card details
+                    in an email.
+                </p>
+            </article>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <article class="contact-card h-100">
+                <h2 class="h4" id="delivery-returns">Delivery &amp; Returns</h2>
+                <p class="mb-0">
+                    For questions about delivery, damaged
+                    items, returns or refunds, please
+                    contact customer support with your
+                    order reference and details of
+                    your enquiry.
+                </p>
+            </article>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <article class="contact-card h-100">
+                <h2 class="h4">Find Us on Social Media</h2>
+                <p>
+                    Discover our proposed social media
+                    channels for stationery inspiration,
+                    product updates and new collections.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Facebook
+                    </a>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Instagram
+                    </a>
+
+                    <a href="https://www.pinterest.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Pinterest
+                    </a>
+                </div>
+
+                <p class="small mt-3 mb-0">
+                    These links lead to the social media
+                    platforms. Business profiles are
+                    proposed rather than active.
+                </p>
+            </article>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="small">
+            The Little Desk Co. is an educational
+            e-commerce project. No real orders, deliveries
+            or customer support services are provided.
+        </p>
+
+        <a href="{% url 'product_list' %}"
+           class="btn btn-brand">
+            Continue Shopping
+        </a>
+    </div>
+
+</section>
+{% endblock %}

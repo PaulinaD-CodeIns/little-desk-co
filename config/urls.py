@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.urls import path, include
-from products.views import home
+from products.views import home, contact
+from products import views as product_views
 
 
 urlpatterns = [
@@ -13,4 +14,5 @@ urlpatterns = [
     path('boards/', include('boards.urls')),
     path('reviews/', include('reviews.urls')),
     path('newsletter/', include('newsletter.urls')),
+    path('contact/', contact, name='contact'),
 ]
