@@ -545,18 +545,27 @@ The following final checklist must be completed on the updated release. Results 
 
 | Check | Expected result | Final result |
 |---|---|---|
-| Live release matches latest GitHub main commit | Heroku release succeeds and current changes are visible | Pending |
-| Homepage, categories, catalogue, images and mobile navigation | Pages render correctly; links and imagery work | Pending |
-| Login and registration while anonymous | Forms display; valid account registration/login works | Pending |
-| Direct login and registration URLs while authenticated | Both redirect away from the forms | Pending |
-| Logout and restricted DeskBoard access | Logout works; anonymous visitors are redirected to login | Pending |
-| DeskBoard create, view, edit and delete | Labelled form, checkbox choices and ownership restrictions work | Pending |
-| Product review management | Own review can be created, edited and deleted; other users cannot alter it | Pending |
-| Basket add/update/remove and payment | Correct totals; successful Stripe test purchase, order confirmation and paid admin record | Pending |
-| Stripe cancellation | Customer receives feedback and basket is retained | Pending |
-| Newsletter and contact/footer links | Valid submission, duplicate handling and internal links work | Pending |
-| Sitemap, robots and 404 | Correct deployed domain and status; invalid URL shows branded 404 | Pending |
-| Final source and internal link review | No stale commented-out code blocks or broken internal navigation found | Pending |
-| Production configuration | DEBUG=False, PostgreSQL, secure cookies and HTTPS redirect configuration | Pending |
+| Live release matches latest GitHub main commit | Heroku release succeeds and current changes are visible | Pass |
+| Homepage, categories, catalogue, images and mobile navigation | Pages render correctly; links and imagery work | Pass |
+| Login and registration while anonymous | Forms display; valid account registration/login works | Pass |
+| Direct login and registration URLs while authenticated | Both redirect away from the forms | Pass |
+| Logout and restricted DeskBoard access | Logout works; anonymous visitors are redirected to login | Pass |
+| DeskBoard create, view, edit and delete | Labelled form, checkbox choices and ownership restrictions work | Pass |
+| Product review management | Own review can be created, edited and deleted; other users cannot alter it | Pass |
+| Basket add/update/remove and payment | Correct totals; successful Stripe test purchase, order confirmation and paid admin record | Pass |
+| Stripe cancellation | Customer receives feedback and basket is retained | Pass |
+| Newsletter and contact/footer links | Valid submission, duplicate handling and internal links work | Pass |
+| Sitemap, robots and 404 | Correct deployed domain and status; invalid URL shows branded 404 | Pass |
+| Final source and internal link review | No stale commented-out code blocks or broken internal navigation found | Pass |
+| Production configuration | DEBUG=False, PostgreSQL, secure cookies and HTTPS redirect configuration | Pass |
 
 The final release checks supplement the existing comprehensive manual testing and validation evidence. No actual payments or customer details should be used.
+
+### Final Deployment Outcome
+
+The updated application was successfully redeployed to Heroku
+on 31 December 2026 using GitHub commit 64c5488.
+
+Final regression testing was conducted against the deployed
+application following the HTML, CSS, documentation and
+authentication improvements.
