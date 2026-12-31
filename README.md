@@ -12,11 +12,11 @@ Developed using Python, Django, HTML, CSS, Bootstrap and Stripe, the application
 
 The project was developed as part of the Code Institute Full Stack Software Development programme.
 
-**GitHub Repository:**  
+**GitHub Repository:**
 https://github.com/PaulinaD-CodeIns/little-desk-co
 
-**Live Application:**  
-Deployment pending.
+**Live application:**
+https://little-desk-co-c0839e3bcaa4.herokuapp.com/
 
 ## Table of Contents
 
@@ -30,6 +30,7 @@ Deployment pending.
 - [Security](#security)
 - [Testing](#testing)
 - [Deployment](#deployment)
+- [Assessment Criteria Mapping](#assessment-criteria-mapping)
 - [Future Enhancements](#future-enhancements)
 - [Credits](#credits)
 - [Contact](#contact)
@@ -72,8 +73,6 @@ The visual identity combines natural colours, elegant typography and minimalist 
 
 The brand's tagline, "Little things for brighter workdays", reflects the business concept of improving everyday working and studying environments through functional stationery.
 
-![The Little Desk Co. Branding](static/images/logo.png)
-
 ### Colour Palette
 
 The colour palette was selected to create a calm, natural and approachable visual identity.
@@ -108,11 +107,56 @@ Images reflect the brand's minimalist aesthetic through natural lighting, neutra
 
 Product images were converted into optimised image formats to reduce unnecessary file sizes and improve loading performance.
 
-### Wireframes
+### Wireframes and Design Rationale
 
-The website layout was developed iteratively around the identified user needs and planned functionality.
+The layout was developed iteratively, beginning with the user stories and an agreed minimalist stationery-store aesthetic. Rather than preparing a separate formal wireframe pack before coding, the layout was refined directly in the browser during development.
 
-Design decisions focused on consistent navigation, clear content hierarchy, responsive product grids and accessible customer interactions.
+The following low-fidelity diagrams retrospectively document the layout decisions made during development. They are reconstructions of the implemented design, not dated pre-development wireframes.
+
+**Homepage layout**
+
+```text
+Desktop                          Mobile
++---------------------------+   +---------------+
+| Logo | Navigation | Bag   |   | Logo | Menu  |
++---------------------------+   +---------------+
+| Hero text   | Hero image  |   | Hero text     |
+| Shop button |             |   | Shop button   |
++---------------------------+   | Hero image    |
+| Shop by category          |   +---------------+
+| [Card][Card][Card][Card]   |   | [Card] [Card] |
++---------------------------+   | [Card] [Card] |
+| About the brand           |   +---------------+
++---------------------------+   | About         |
+| Newsletter                |   | Newsletter    |
++---------------------------+   | Footer        |
+| Footer / support links    |   +---------------+
++---------------------------+
+```
+
+**Product and purchasing layout**
+
+```text
++--------------------------------+
+| Shared navigation              |
++--------------------------------+
+| Back to shop                   |
+| Product image | Name / price   |
+|               | Description    |
+|               | Quantity / Add |
++--------------------------------+
+| Ratings and reviews            |
++--------------------------------+
+| Newsletter and footer          |
++--------------------------------+
+
+Catalogue -> Product -> Basket -> Delivery details
+          -> Stripe Checkout -> Order confirmation
+```
+
+On narrower screens, columns stack and navigation collapses into a menu. The consistent header and footer provide orientation across shopping, account and customer-support pages. Product-focused images, readable headings and prominent action buttons reduce the effort required to locate products and complete purchases.
+
+The screenshots in the following sections show how these layout choices have been implemented. The accessibility and responsive testing outcomes are documented in [Testing](#testing).
 
 ### Features
 
@@ -123,6 +167,10 @@ The homepage introduces the brand through a prominent hero section, lifestyle im
 Product categories provide an additional navigation method, allowing customers to quickly discover relevant stationery collections.
 
 An About section introduces the business concept and reinforces the brand's identity.
+
+![Desktop homepage showing the hero, category cards and brand navigation](documentation/screenshots/homepage-desktop.png)
+
+![Mobile homepage showing the responsive navigation and stacked content](documentation/screenshots/homepage-mobile.png)
 
 #### Navigation
 
@@ -156,6 +204,8 @@ The initial catalogue contains eight products across four categories:
 
 Customers can filter the catalogue by category to locate relevant products more efficiently.
 
+![Product catalogue showing eight products and category browsing](documentation/screenshots/catalogue.png)
+
 #### Product Details
 
 Individual product pages provide customers with detailed information before making a purchasing decision.
@@ -171,17 +221,19 @@ Each page includes:
 - Add to basket functionality.
 - Customer reviews and average ratings.
 
-![Example Product – The Everyday Notebook](static/images/everyday-notebook.jpg)
+![Product detail page showing its image, price, quantity selection and customer reviews](documentation/screenshots/product-detail.png)
 
 #### Customer Registration and Authentication
 
 Customers can register for an account using a username, email address and password.
 
-Django's authentication system supports secure login, logout and password management.
+Django's authentication system supports login, logout and password validation. Customers do not need to register to browse or purchase products.
 
 Registration validation prevents duplicate usernames, duplicate email addresses and invalid password combinations.
 
-Authenticated customers gain access to personalised DeskBoards and product review functionality.
+Authenticated customers gain access to personalised DeskBoards and product review functionality. Registration and login are intended for anonymous visitors: an authenticated user accessing either URL directly is redirected away. This behaviour was corrected and retested during the final assessment-criteria review. Password reset is not implemented.
+
+![Customer registration form with labelled input fields and password guidance](documentation/screenshots/registration.png)
 
 #### Shopping Basket
 
@@ -201,6 +253,8 @@ Basket information is maintained using Django sessions, allowing both registered
 
 Quantity validation prevents invalid quantities from being accepted.
 
+![Shopping basket showing product quantities, subtotals and order total](documentation/screenshots/basket.png)
+
 #### Checkout and Payment
 
 The checkout process collects customer contact and delivery information before redirecting the customer to Stripe Checkout.
@@ -215,6 +269,8 @@ The application verifies successful payment information with Stripe before marki
 
 Stripe operates in test mode throughout this educational project.
 
+![Delivery details form and order summary before Stripe payment](documentation/screenshots/checkout.png)
+
 #### Order Confirmation
 
 Following a successful test payment, customers are presented with an order confirmation page containing:
@@ -227,6 +283,8 @@ Following a successful test payment, customers are presented with an order confi
 - Delivery address.
 
 The confirmation process prevents repeated page refreshes from repeatedly removing purchased quantities from the customer's basket.
+
+![Successful Stripe test order confirmation with fictitious customer details](documentation/screenshots/order-confirmation.png)
 
 #### DeskBoards
 
@@ -244,6 +302,10 @@ The functionality provides full front-end CRUD operations:
 DeskBoards are associated with individual customer accounts.
 
 Ownership checks prevent customers from viewing, editing or deleting another user's private DeskBoards.
+
+![DeskBoard form showing editable board information and stationery selections](documentation/screenshots/deskboard-form.png)
+
+![Saved DeskBoard displaying selected products and edit and delete actions](documentation/screenshots/deskboard-detail.png)
 
 #### Product Reviews
 
@@ -300,6 +362,8 @@ The footer includes links to Facebook, Instagram and Pinterest, using appropriat
 
 The responsive layout adapts across desktop and mobile devices.
 
+![Contact page and shared footer including newsletter and social media links](documentation/screenshots/contact-footer.png)
+
 #### Administrative Management
 
 Django's administration interface provides authorised administrators with access to the application's database records.
@@ -316,6 +380,8 @@ Administrators can manage:
 
 Product availability can be controlled through the administration interface, allowing unavailable products to be excluded from the public catalogue.
 
+![Django administration showing shop management with test data only](documentation/screenshots/administration.png)
+
 ### Features Left to Implement
 
 Potential future commercial enhancements are documented in the [Future Enhancements](#future-enhancements) section.
@@ -328,60 +394,63 @@ GitHub Issues and GitHub Projects were used to plan, prioritise and track develo
 
 ### GitHub Project Board
 
+[The Little Desk Co. – Agile Development board](https://github.com/users/PaulinaD-CodeIns/projects/5/views/1)
+[All GitHub issues](https://github.com/PaulinaD-CodeIns/little-desk-co/issues?q=is%3Aissue)
+[Git commit history](https://github.com/PaulinaD-CodeIns/little-desk-co/commits/main/)
+
 The project board was organised into four workflow stages:
 
 | Stage | Purpose |
 | --- | --- |
 | Backlog | User stories awaiting development |
-| Ready to be picked up | Prioritised stories prepared for implementation |
-| In Progress | Stories currently being developed or tested |
+| Ready | Prioritised stories prepared for implementation |
+| In progress | Stories currently being developed or tested |
 | Done | Stories with completed and verified acceptance criteria |
 
-User stories were progressed through the board as functionality was implemented and tested.
+The board, issue descriptions, checked acceptance criteria, timestamps, comments and version control history provide complementary evidence of the development process.
 
-Development updates and testing outcomes were recorded through GitHub issue comments.
+![GitHub Projects board showing the application user stories and their workflow status](documentation/screenshots/agile-board.png)
 
 ### User Stories
 
-The project was divided into 15 core user stories covering the main customer, administrator and business requirements.
+The 15 user stories were created on 29 December 2026 at the planning stage. Each issue contains the original user story, acceptance criteria and priority. The following table summarises how each story maps to a project goal.
 
-| ID | User Story |
-| --- | --- |
-| US01 | Homepage and navigation |
-| US02 | Product catalogue |
-| US03 | Product details |
-| US04 | Customer authentication |
-| US05 | Shopping basket |
-| US06 | Stripe checkout |
-| US07 | Order confirmation |
-| US08 | Personalised DeskBoards |
-| US09 | Product reviews |
-| US10 | Newsletter subscription |
-| US11 | Administrative management |
-| US12 | Responsiveness and accessibility |
-| US13 | SEO and error handling |
-| US14 | Business model and digital marketing |
-| US15 | Testing and deployment |
+| ID and issue | User story | Project goal | Status at documentation review |
+| --- | --- | --- | --- |
+| [US01](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/1) | Homepage and navigation | Introduce the brand and enable navigation | Closed |
+| [US02](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/2) | Browse product catalogue | Find suitable stationery | Closed |
+| [US03](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/3) | View product details | Support informed purchase decisions | Closed |
+| [US04](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/4) | User registration and authentication | Enable customer accounts and personalised features | Closed |
+| [US05](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/5) | Shopping basket management | Manage products, quantities and totals before purchase | Closed |
+| [US06](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/6) | Secure checkout and Stripe payments | Complete test purchases securely | Closed |
+| [US07](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/7) | Order confirmation | Provide purchase feedback and a unique reference | Closed |
+| [US08](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/8) | Create and manage personal desk boards | Plan and organise personalised workspaces | Closed |
+| [US09](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/9) | Submit and manage product reviews | Share product feedback and manage own reviews | Closed |
+| [US10](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/10) | Newsletter subscription | Collect validated email subscriptions | Closed |
+| [US11](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/11) | Product and order administration | Maintain catalogue and access orders | Closed |
+| [US12](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/12) | Responsive design and accessibility | Provide usable, responsive and accessible interactions | Closed |
+| [US13](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/13) | SEO and custom error handling | Support discovery and graceful error handling | Closed |
+| [US14](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/14) | E-commerce business model and digital marketing | Document business model and proposed marketing | Closed |
+| [US15](https://github.com/PaulinaD-CodeIns/little-desk-co/issues/15) | Application testing and deployment | Verify and deploy a reliable application | Final verification |
 
-The descriptions above summarise the scope of each user story. The original user stories, acceptance criteria and development comments are maintained within GitHub Issues.
+By the documentation review, 14 user stories were closed and US15 remained in progress while documentation and final verification were being completed. The linked issues and board contain the latest status.
 
 ### MoSCoW Prioritisation
 
-User stories were prioritised according to their importance to the project's functionality and assessment requirements.
-
-Essential e-commerce functionality, authentication, custom models, CRUD operations, testing and deployment were prioritised to establish a functional minimum viable product.
-
-Additional improvements were considered according to their value and available development time.
+All 15 original user stories were marked **Must Have**. This reflects the decision to focus on the minimum viable e-commerce application and the pass requirements in the available development time. Additional commercial improvements were deferred rather than adding unnecessary scope.
 
 ### Iterative Development
 
-Functionality was implemented in stages, with individual features tested before progressing to the next development task.
+Functionality was implemented and tested incrementally, with regular Git commits and GitHub issue updates. Examples evidenced in the issue comments include:
 
-Meaningful Git commits were created throughout development to maintain a clear record of changes.
+- **US02 and US03:** product browsing and detail functionality was developed first; the stories remained in progress until product imagery was added and tested.
+- **US06:** Stripe sandbox and order models were implemented before checkout, followed by successful and alternative payment journeys. Independent webhook-based reconciliation was identified as a future reliability improvement, not claimed as implemented.
+- **US08 and US09:** original models, front-end CRUD, authentication and ownership restrictions were implemented and tested.
+- **US12:** descriptive product image alternative text and a site-wide accessibility review were completed before closing the story.
+- **US14:** a Contact Us page and expanded footer were identified as enhancements, documented and tested without replacing the original business-model criteria.
+- **US15:** a Heroku authentication blocker and validator outage were documented, priorities adjusted, alternative validation tools used and successful deployment subsequently achieved.
 
-During development, additional improvements were identified, including enhanced product imagery, a dedicated Contact Us page and expanded footer navigation.
-
-These enhancements were documented within the relevant user stories without replacing the original acceptance criteria.
+The issue history demonstrates planning, implementation, testing, scope control and response to technical blockers. Git commits record the actual code changes in parallel with the project board.
 
 ## E-commerce Business Model
 
@@ -445,6 +514,25 @@ These keywords have been selected based on relevance to the product range and ta
 Technical SEO measures include descriptive metadata, responsive design, semantic HTML, a sitemap and a robots.txt file.
 
 Technical SEO implementation is tracked through US13.
+
+#### Technical SEO implementation
+
+| Item | Implementation |
+| --- | --- |
+| Page titles | Shared title block in templates/base.html with branding and page-specific titles |
+| Meta tags | Descriptive description and keywords in the base template |
+| Sitemap | Django sitemap views list the homepage, catalogue, contact page and available products |
+| Robots | Crawler directives exclude administrative, account and transactional routes and reference the sitemap |
+| Internal navigation | Shared header and footer, category links, product links, basket and contextual customer actions |
+| Error handling | Branded custom 404 page returns HTTP 404 and offers navigation back to the shop/homepage |
+| External links | Social media links open externally with rel="noopener noreferrer" |
+
+- [Live robots.txt](https://little-desk-co-c0839e3bcaa4.herokuapp.com/robots.txt)
+- [Live sitemap.xml](https://little-desk-co-c0839e3bcaa4.herokuapp.com/sitemap.xml)
+
+No paid or compensated external advertising links are implemented. If such links were introduced, rel="sponsored" and/or rel="nofollow" would be used as appropriate; distrusted content would also use nofollow. The current external social links are illustrative links to the platforms, not sponsored advertisements or active business profiles.
+
+The robots file is a crawler instruction, not an access-control mechanism. Private records are protected by authentication and ownership checks in Django.
 
 ### Social Media Marketing
 
@@ -532,7 +620,7 @@ No actual commercial performance data has been collected for this educational pr
 
 The application uses Django's Object Relational Mapping (ORM) system to manage database records and relationships.
 
-SQLite is used within the local development environment, with PostgreSQL intended for production deployment.
+SQLite is used within the local development environment. The deployed Heroku application uses PostgreSQL through its environment-based DATABASE_URL configuration.
 
 ### Database Architecture
 
@@ -550,20 +638,113 @@ The application is organised into individual Django apps, each responsible for a
 
 ### Entity Relationship Diagram
 
-A database relationship diagram will be included following the final database review.
+The following logical entity relationship diagram reflects the actual Django models. Cardinalities describe optional and required relationships; selected fields are shown, rather than every field in Django's built-in authentication tables. The DeskBoard–Product junction represents Django's automatically managed many-to-many table.
+
+```mermaid
+erDiagram
+    CATEGORY ||--o{ PRODUCT : categorises
+    USER |o--o{ CUSTOMER_ORDER : places
+    CUSTOMER_ORDER ||--o{ ORDER_ITEM : contains
+    PRODUCT |o--o{ ORDER_ITEM : references
+    USER ||--o{ DESK_BOARD : owns
+    DESK_BOARD ||--o{ DESK_BOARD_PRODUCT : contains
+    PRODUCT ||--o{ DESK_BOARD_PRODUCT : selected_in
+    USER ||--o{ PRODUCT_REVIEW : writes
+    PRODUCT ||--o{ PRODUCT_REVIEW : receives
+
+    USER {
+        bigint id PK
+        string username UK
+        string email
+        string password "stored hash"
+        boolean is_staff
+    }
+    CATEGORY {
+        bigint id PK
+        string name UK
+    }
+    PRODUCT {
+        bigint id PK
+        bigint category_id FK
+        string name
+        text description
+        decimal price
+        string image
+        string image_alt
+        boolean is_available
+        datetime created_at
+    }
+    CUSTOMER_ORDER {
+        bigint id PK
+        uuid order_number UK
+        bigint user_id FK "nullable"
+        string full_name
+        string email
+        string address_line_1
+        string address_line_2
+        string town_or_city
+        string postcode
+        datetime created_at
+        decimal total
+        string status
+        string stripe_session_id
+    }
+    ORDER_ITEM {
+        bigint id PK
+        bigint order_id FK
+        bigint product_id FK "nullable"
+        string product_name
+        int quantity
+        decimal price
+    }
+    DESK_BOARD {
+        bigint id PK
+        bigint owner_id FK
+        string title
+        text description
+        datetime created_at
+        datetime updated_at
+    }
+    DESK_BOARD_PRODUCT {
+        bigint id PK
+        bigint deskboard_id FK
+        bigint product_id FK
+    }
+    PRODUCT_REVIEW {
+        bigint id PK
+        bigint product_id FK
+        bigint user_id FK
+        int rating
+        text comment
+        datetime created_at
+        datetime updated_at
+    }
+    NEWSLETTER_SUBSCRIBER {
+        bigint id PK
+        string email UK
+        datetime subscribed_at
+        boolean is_active
+    }
+```
 
 ### Database Models
 
-| Model | Purpose |
+| Model | Purpose and relationships |
 | --- | --- |
-| User | Django's built-in customer authentication model |
-| Category | Organises products into categories |
-| Product | Stores product information, pricing and availability |
-| Order | Stores customer order and payment information |
-| OrderItem | Stores individual products purchased within an order |
-| DeskBoard | Stores personalised customer product collections |
-| ProductReview | Stores customer ratings and written reviews |
-| NewsletterSubscriber | Stores newsletter subscriber information |
+| User | Django's built-in authentication model. One user can own many DeskBoards, write many reviews and place many orders. |
+| Category | Unique name; one category can contain many products. Category deletion is protected while products reference it. |
+| Product | Stores name, description, price, image path, descriptive image alternative text, availability and creation timestamp. |
+| Order | Unique UUID reference, optional customer account, contact/delivery information, total, status and Stripe session ID. A guest order may have no associated user. |
+| OrderItem | Belongs to one order. Stores quantity, unit price and a snapshot of the product name; the product relationship is nullable. |
+| DeskBoard | Belongs to one customer and can contain zero or more products. Products can appear in multiple boards. |
+| ProductReview | Belongs to a product and a customer. The product/customer combination is unique. |
+| NewsletterSubscriber | Independent model storing a unique email, subscription date and active status. Registration is not required. |
+
+The order-to-item relationship uses cascading deletion. Order user and item product links use SET_NULL, preserving order and product snapshot information if the original user or product is deleted. DeskBoard ownership and review relationships use cascading deletion. Basket contents are held in Django sessions rather than duplicated in a separate basket product table.
+
+Decimal fields are used for monetary values. The OrderItem subtotal property multiplies price by quantity; the server calculates the final order total using product prices and quantities rather than trusting a client-submitted total.
+
+The schema is managed through Django migrations. The catalogue fixture in products/fixtures/catalogue.json contains the initial four categories and eight products, including their image paths and alternative text.
 
 ### Custom Models
 
@@ -661,14 +842,40 @@ Ownership restrictions ensure customers can only modify or delete their own reco
 - **Google Fonts:** Playfair Display and DM Sans typography.
 - **AI-assisted tools:** Development support, debugging, documentation and image generation.
 
-### Deployment
+### Hosting and Production Technologies
 
-- **Heroku:** Intended cloud hosting platform.
-- **PostgreSQL:** Intended production database.
-- **Gunicorn:** Intended production web server.
+- **Heroku:** Cloud hosting platform.
+- **PostgreSQL:** Production relational database.
+- **Gunicorn:** Production WSGI web server.
 - **WhiteNoise:** Static asset serving.
 
-Production deployment will be documented following successful completion and testing.
+The working production application is hosted on Heroku. Python 3.12 is specified for deployment; the dependency versions are pinned in requirements.txt.
+
+### Project Structure
+
+```text
+little-desk-co/
+├── accounts/          # registration and authentication URLs
+├── basket/            # session-based basket and context processor
+├── boards/            # personal DeskBoard model, forms and views
+├── checkout/          # orders, payment form and Stripe Checkout views
+├── config/            # Django project settings, root URLs and WSGI
+├── newsletter/        # subscriptions
+├── products/          # catalogue models, fixtures, views and sitemap
+├── reviews/           # review model, forms and views
+├── templates/         # shared and feature-specific Django templates
+├── static/            # custom CSS and images
+├── documentation/     # marketing, screenshots and testing evidence
+├── manage.py
+├── requirements.txt
+├── Procfile
+├── .python-version
+└── README.md
+```
+
+The project follows Django's model-template-view conventions. App-specific models and forms manage data and validation; views process requests and business logic; templates render the user interface; and app-specific URL configurations are included from config/urls.py.
+
+Examples of custom Python logic include conditional validation of basket quantities, iteration through basket items to calculate totals, creating associated order items inside a database transaction, checking Stripe session details and reconciling purchased quantities, and enforcing record ownership in customer-facing CRUD views.
 
 ## Project Evolution & Migration
 
@@ -735,7 +942,7 @@ Authentication restrictions protect functionality requiring a registered account
 
 Ownership checks prevent unauthorised access to private DeskBoards and prevent customers from editing or deleting reviews belonging to other users.
 
-Administrative functionality is restricted to authorised staff accounts.
+Ordinary customers register as non-staff users. Django admin requires staff authorisation; customers use the public application views rather than accessing the database directly. On the final criteria review, Django LoginView was configured with redirect_authenticated_user=True, complementing the existing authenticated-user redirect in the registration view. Both behaviours were successfully retested in development.
 
 ### Form and Input Validation
 
@@ -786,193 +993,305 @@ These include:
 
 Local environment files and the development database are excluded from version control using the project's .gitignore file.
 
-Production deployment will require DEBUG to be disabled.
+Production uses Heroku Config Vars. DEBUG=False was confirmed in the deployed application, alongside PostgreSQL and secure session/CSRF cookie settings.
 
 ## Testing
 
-Testing was conducted continuously throughout development.
+Testing was conducted continuously throughout development and recorded against the relevant user stories. The full test procedures, expected outcomes, reported results, known limitations, bug fixes and validation evidence are available in:
 
-Individual features were tested following implementation, with additional testing undertaken to identify invalid input, unauthorised access and potential usability issues.
+**[Detailed testing documentation – TESTING.md](documentation/testing/TESTING.md)**
 
 ### Development Testing (Codespaces)
 
-Development testing focused on verifying that functionality operated as intended before progressing to subsequent user stories.
+Manual checks covered catalogue browsing, forms, invalid input, authentication, basket calculations, checkout success/decline/cancellation, order confirmation, DeskBoard and review CRUD, other-user access restrictions, newsletter subscriptions, admin permissions, SEO and mobile usability.
 
-Testing included:
-
-- Product catalogue and category filtering.
-- Customer registration, login and logout.
-- Shopping basket calculations and quantity management.
-- Successful and unsuccessful Stripe test payments.
-- Order creation and confirmation.
-- DeskBoard CRUD operations.
-- Product review creation, editing and deletion.
-- Newsletter subscription and duplicate prevention.
-- Administrative functionality.
-- Customer support navigation.
-- Responsive website layouts.
-
-### Manual Functional Testing
-
-Manual testing was conducted throughout development using defined test scenarios.
-
-| Feature | Testing Scope |
-| --- | --- |
-| Authentication | Registration, login, logout, invalid credentials and duplicate accounts |
-| Shopping basket | Product quantities, updates, removal and total calculations |
-| Checkout | Successful payments, declined payments, cancellation and validation |
-| Order confirmation | Order details, payment status and basket updates |
-| DeskBoards | Creation, viewing, editing, deletion and ownership protection |
-| Product reviews | Ratings, review management, duplicate prevention and permissions |
-| Newsletter | Valid subscriptions, invalid emails and duplicate prevention |
-| Administration | Product management, order access and access restrictions |
-| Contact Us | Information display, navigation, external links and responsive layout |
-| Footer | Navigation, authentication-dependent links, keyboard accessibility and responsive layout |
-
-Confirmed manual testing results include:
-
-| Feature | Tests Passed |
-| --- | --- |
-| Customer authentication | 11/11 |
+| Testing area | Reported checks passed |
+| --- | ---: |
+| Customer authentication (original test set) | 11/11 |
 | Checkout and order confirmation | 17/17 |
-| DeskBoard functionality | 26/26 |
-| Newsletter functionality | 20/20 |
-| Contact Us page | 11/11 |
-| Redesigned footer | 18/18 |
+| DeskBoard model, CRUD and ownership | 26/26 |
+| Product review model and frontend | 21/21 |
+| Newsletter model and frontend | 20/20 |
+| Contact page | 11/11 |
+| Footer | 18/18 |
+| Image accessibility | 15/15 |
+| Form accessibility | 13/13 |
+| Responsive layouts | 33/33 |
+| Readability and navigation | 15/15 |
+| robots.txt | 6/6 |
+| sitemap.xml | 11/11 |
+| Custom 404 | 12/12 |
+| Targeted credential audit | 7/7 |
 
-Further detailed test results and final regression testing will be documented during the final testing stage.
+These are the reported results from incremental test sets, not a count of unique automated tests. Some test sets cover overlapping functionality. The full report includes detailed scenarios and further checks. After reviewing pass criterion 4.2, logged-in and anonymous access to login and registration were also retested successfully following the authenticated login redirect fix.
 
 ### Responsive and Accessibility Testing
 
-The website has been developed using Bootstrap's responsive grid system and custom CSS.
+The customer-facing site was checked at representative mobile (375px), tablet (768px) and desktop (1440px) viewport widths. The tests included responsive grids, readable content, labelled form controls, keyboard navigation, visible focus indicators and descriptive image alternative text.
 
-Manual testing has been conducted throughout development to assess layouts across desktop and mobile screen sizes.
+The Product model was extended with image_alt, and descriptive alternatives were added across the catalogue, product details, shopping basket and DeskBoards. These values were also included in the catalogue fixture.
 
-Accessibility considerations include:
-
-- Descriptive form labels.
-- Readable typography.
-- Consistent navigation.
-- Keyboard-accessible interactive elements.
-- Visible focus indicators.
-- Responsive layouts.
-- Image alternative text.
-
-A final site-wide responsiveness and accessibility review is tracked through US12.
+The 76 reported responsiveness and accessibility checks are targeted manual checks, not a formal WCAG conformance certification.
 
 ### Deployment Testing (Heroku)
 
-Production deployment testing is pending.
+The initial production deployment was tested successfully using the PostgreSQL database and Stripe test mode. The catalogue displayed all eight products, and registration, login, reviews, DeskBoards, newsletter subscriptions, admin and a complete test purchase were verified. The production robots.txt, sitemap.xml and custom 404 were also checked.
 
-Following deployment, the live application will be tested to confirm that core functionality operates correctly within the production environment.
-
-Testing will include static assets, authentication, database connectivity, shopping basket functionality, Stripe payments and custom models.
+Production DEBUG=False, the PostgreSQL backend, secure cookies and HTTPS redirect configuration were verified via the Heroku console. Final regression checks after the latest validation and authentication changes are recorded in the final section of TESTING.md.
 
 ### Validator Testing
 
-Final validator testing is pending.
+The online W3C validation services were unavailable during the project following a [reported security incident](https://status.w3.org/incidents/rldclvrkyfxb). Local tools were used to avoid omitting validation.
 
-The final review will include HTML, CSS and Python validation, alongside Django system checks.
+| Tool | Initial result | Corrected result | Evidence |
+| --- | --- | --- | --- |
+| Flake8 (79-character line limit) | 51 findings | Zero | [Before](documentation/testing/python-validation-before.txt) / [After](documentation/testing/python-validation-after.txt) |
+| Nu HTML Checker 26.12.22 | Registration and DeskBoard markup findings | 11/11 public pages and 17/17 additional scenarios with zero findings | [Public](documentation/testing/html-public-pages.txt) / [Additional before](documentation/testing/html-additional-pages-before.txt) / [Additional after](documentation/testing/html-additional-pages.txt) |
+| Stylelint 18.3.0 / stylelint-config-standard | 49 findings | Zero outstanding with eight documented, narrowly scoped exceptions | [Before](documentation/testing/css-validation-before.txt) / [After](documentation/testing/css-validation-after.txt) |
+| Django system checks | — | No issues at validation stage | [Testing report](documentation/testing/TESTING.md) |
+| Migration consistency and Git whitespace checks | — | No changes detected and no whitespace findings at validation stage | [Testing report](documentation/testing/TESTING.md) |
 
-Any identified warnings or errors will be documented together with their resolution or justification.
+Rendered HTML was tested, not raw Django template syntax. Public HTML was fetched from the initial production site; the additional scenarios used Django's test client and a temporary SQLite database, including a mocked payment confirmation. The temporary database was deleted. Stylelint checks the configured stylesheet syntax/style rules and is not a claim that the online W3C CSS Validator was run.
 
-### Known Bugs
+The Stylelint corrections included 31 automated fixes, 10 manual corrections and eight justified exceptions: one generated Django widget ID and seven specificity checks involving independent components. Final validation included reporting unnecessary rule disables.
 
-Technical issues identified during development have been investigated and addressed as functionality has progressed.
+Two deployment-check advisories, W005 (HSTS subdomains) and W021 (HSTS preload), were retained rather than setting broader HSTS commitments for a Heroku-managed host. No deployment-check errors were reported.
 
-A final review of unresolved issues and limitations will be completed before submission.
+### Known Bugs and Limitations
+
+| Issue identified | Resolution |
+| --- | --- |
+| Virtual environment creation and inactive environment | Installed Python 3.12 venv support; activated the environment |
+| Stripe rejected checkout parameter | Used the supported payment-method configuration |
+| Stripe returned to localhost | Configured the environment-specific SITE_URL |
+| CSRF origin mismatch | Corrected trusted development origins |
+| Contact page indentation error | Corrected the function indentation |
+| Sitemap showed localhost addresses | Switched to the configured site domain |
+| Production product catalogue was empty initially | Loaded the catalogue fixture into PostgreSQL |
+| Generic product alt text | Added image_alt to model, fixture and templates |
+| Flake8 findings | Cleaned unused imports, whitespace and line lengths |
+| Registration and DeskBoard invalid HTML | Replaced form.as_p with form.as_div in affected templates |
+| Duplicate CSS rules | Consolidated rules and reviewed the cascade |
+| Logged-in customer could reopen login form | Enabled redirect_authenticated_user and retested both authentication pages |
+
+Detailed tests and retest outcomes are in [TESTING.md](documentation/testing/TESTING.md). The [credential audit](documentation/testing/credential-audit.txt) contains targeted Git checks; it is not a comprehensive security audit.
+
+The remaining material payment limitation is that paid status is verified when the customer returns from Stripe, rather than through an independently delivered signed webhook. A successful payment without the return visit can leave the order pending. Cancelled or abandoned orders may also remain pending. This is documented in US06 and would be addressed before any real commercial use.
 
 ### Testing Documentation
 
-Detailed manual testing, validation results and production testing evidence will be consolidated within the project documentation during US15.
+The repository retains before-and-after validation results and manual test write-ups under documentation/testing/. Final approval of the updated production release requires completing the regression checks recorded there.
 
 ## Deployment
 
 ### Live Application
 
-Production deployment is pending.
+The website is deployed to Heroku:
 
-The live application URL will be added following successful deployment and testing.
+https://little-desk-co-c0839e3bcaa4.herokuapp.com/
+
+The application uses the Heroku Python runtime, Gunicorn, WhiteNoise and Heroku Postgres. The production database is separate from the SQLite development database. Stripe is configured with test-mode credentials only.
 
 ### Deployment Process
 
-The intended deployment process is:
+The following procedure documents the successful deployment and provides reproducible instructions for a fresh deployment.
 
-1. Push the completed project to GitHub.
-2. Create a Heroku application.
-3. Configure the production PostgreSQL database.
-4. Configure the required environment variables.
-5. Configure Gunicorn and the production startup command.
-6. Ensure static assets are configured correctly.
-7. Apply database migrations.
-8. Load the initial product catalogue.
-9. Create an authorised administrative account.
-10. Disable Django DEBUG mode.
-11. Deploy and test the production application.
+1. Create a Heroku account and an application. The original deployment uses the application name little-desk-co.
+2. In the Heroku application Resources tab, provision the Heroku Postgres add-on (the Essential tier was selected). Check current hosting charges before provisioning. Heroku supplies DATABASE_URL automatically.
+3. In Settings, configure the necessary Config Vars as shown below. Generate a unique secret and use Stripe sandbox credentials. Never commit real values.
+4. In Deploy, select GitHub as the deployment method, connect the little-desk-co repository and select main.
+5. Verify that requirements.txt, .python-version and Procfile are present in the repository root. The deployment uses the Python buildpack/runtime, and the release process applies Django migrations.
+6. Deploy the main branch. Heroku installs dependencies and collects static files; WhiteNoise serves the collected application assets.
+7. When the initial release succeeds, open Heroku's Run Console and load the catalogue into the new database:
 
-The final deployment instructions will be updated to reflect the actual successful deployment process.
+   ```bash
+   python manage.py loaddata catalogue
+   ```
+
+   Only seed a fresh database or intentionally restore the catalogue. Re-running the fixture can overwrite existing catalogue data.
+8. Create an authorised administrator using the Heroku Run Console:
+
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+9. Open the deployed app and verify the catalogue, static assets, database-backed functionality, payment return URL, robots.txt, sitemap and custom 404.
+10. Verify the actual production settings from the Heroku console without printing sensitive values:
+
+    ```bash
+    python manage.py shell -c "from django.conf import settings; print('DEBUG:', settings.DEBUG); print('Database:', settings.DATABASES['default']['ENGINE']); print('Secure session:', settings.SESSION_COOKIE_SECURE); print('Secure CSRF:', settings.CSRF_COOKIE_SECURE); print('HTTPS redirect:', settings.SECURE_SSL_REDIRECT)"
+    ```
+
+11. For updates, push the new commits to GitHub and deploy the latest main branch in Heroku (or enable automatic deployments if desired). Verify the release has succeeded and run final production smoke tests. The existing database should not be re-seeded on every deployment.
+
+#### Heroku Config Vars
+
+| Name | Value or purpose |
+| --- | --- |
+| SECRET_KEY | Newly generated private Django secret |
+| DEBUG | False |
+| IS_PRODUCTION | True |
+| DATABASE_URL | Supplied by Heroku Postgres |
+| ALLOWED_HOSTS | little-desk-co-c0839e3bcaa4.herokuapp.com |
+| CSRF_TRUSTED_ORIGINS | https://little-desk-co-c0839e3bcaa4.herokuapp.com |
+| SITE_URL | https://little-desk-co-c0839e3bcaa4.herokuapp.com |
+| STRIPE_PUBLIC_KEY | Stripe publishable test key |
+| STRIPE_SECRET_KEY | Private Stripe secret test key |
+
+For a different app name, replace the host and URL values with that application's actual domain. ALLOWED_HOSTS uses the hostname without a scheme; CSRF_TRUSTED_ORIGINS and SITE_URL use the full HTTPS origin. The production flag forces DEBUG=False and enables secure proxy, redirect and cookie settings.
+
+The Procfile uses a release process for migrations and a web process with Gunicorn:
+
+```text
+release: python manage.py migrate
+web: gunicorn config.wsgi:application --log-file -
+```
+
+The production Python specification is 3.12. The dependency list includes Django, Stripe, WhiteNoise, Gunicorn, python-dotenv, dj-database-url and psycopg.
 
 ### Local Deployment
 
-To run the project locally:
+To run locally with Python 3.12 and SQLite:
 
-1. Clone the GitHub repository.
+1. Clone the repository and create a virtual environment.
 
-       git clone https://github.com/PaulinaD-CodeIns/little-desk-co.git
+   ```bash
+   git clone https://github.com/PaulinaD-CodeIns/little-desk-co.git
+   cd little-desk-co
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-2. Navigate to the project directory.
+   On Windows, use the equivalent virtual environment activation command for your shell.
 
-       cd little-desk-co
+2. Generate a private Django secret:
 
-3. Create a Python virtual environment.
+   ```bash
+   python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+   ```
 
-       python3 -m venv .venv
+3. Create a .env file in the project root. Use your generated secret and Stripe sandbox keys; never use production keys for this educational checkout:
 
-4. Activate the virtual environment.
+   ```dotenv
+   SECRET_KEY=replace-with-your-own-secret
+   DEBUG=True
+   IS_PRODUCTION=False
+   STRIPE_PUBLIC_KEY=replace-with-your-stripe-publishable-test-key
+   STRIPE_SECRET_KEY=replace-with-your-stripe-secret-test-key
+   SITE_URL=http://localhost:8000
+   ```
 
-       source .venv/bin/activate
+   Leave DATABASE_URL unset to use the local SQLite database. For Codespaces, use the actual forwarded HTTPS origin in SITE_URL and run the server on 0.0.0.0:8000. The settings include Codespaces host and trusted-origin configuration. Keep .env, local SQLite databases and virtual environments out of Git.
 
-5. Install the project dependencies.
+4. Apply migrations, load the catalogue, and optionally create an administrator.
 
-       pip install -r requirements.txt
+   ```bash
+   python manage.py migrate
+   python manage.py loaddata catalogue
+   python manage.py createsuperuser
+   python manage.py check
+   ```
 
-6. Create a local .env file containing the required environment variables.
+5. Start the development server:
 
-   Example configuration:
+   ```bash
+   python manage.py runserver 0.0.0.0:8000
+   ```
 
-       SECRET_KEY=your-secret-key
-       DEBUG=True
-       STRIPE_PUBLIC_KEY=your-stripe-test-public-key
-       STRIPE_SECRET_KEY=your-stripe-test-secret-key
-       SITE_URL=http://localhost:8000
+6. For a local installation, open http://localhost:8000/. In Codespaces, open the forwarded port 8000 in the browser.
 
-   Replace the illustrative values with appropriate development credentials.
+7. Authorised administrators can sign in at /admin/. Ordinary visitors can register through the public registration page and use customer functionality.
 
-   The .env file must not be committed to GitHub.
+### Testing the Payment Feature
 
-7. Apply database migrations.
+The deployed shop is a sandbox demonstration. Add a product to the basket, proceed to checkout, enter fictitious delivery details and use a Stripe **test** card:
 
-       python manage.py migrate
+| Field | Test value |
+| --- | --- |
+| Card number | 4242 4242 4242 4242 |
+| Expiry | Any valid future date |
+| CVC | Any three digits |
+| Name and address | Fictitious test details |
 
-8. Load the initial product catalogue using the provided fixture.
+Do not enter real card details or real customer information. The successful test flow returns to the order confirmation page, shows an order reference and updates the shopping basket. If testing cancellation, use the Stripe return/cancel link and check that the basket is retained. The payment status limitation is described in Testing.
 
-       python manage.py loaddata catalogue
+## Assessment Criteria Mapping
 
-9. Create a superuser to access Django's administration interface.
+The following cross-reference is based on the numbered **Pass Performance** criteria in the Code Institute Portfolio Project 5 assessment handbook supplied during development. It is a navigation guide to project evidence, not an assertion of an awarded grade. User story links above provide the original acceptance criteria and development history; TESTING.md provides the detailed results. Final production regression verification must be recorded before submission.
 
-       python manage.py createsuperuser
+### LO1 – E-commerce and Full-Stack Development
 
-10. Start the development server.
+| Criterion | Implementation and evidence |
+| --- | --- |
+| 1.1 Payment integration | Checkout app and Stripe hosted sandbox checkout; US06, US07; checkout/views.py |
+| 1.2 Purchase feedback | Success confirmation, cancellation and validation/error messaging; US06–US07; TESTING.md section 3 |
+| 1.3 Django, relational database, interactive frontend, multiple apps | Database Design, Project Structure, UX Features; PostgreSQL deployment |
+| 1.4 Validated create and edit form | DeskBoardForm and ProductReviewForm; US08–US09; frontend forms and TESTING.md section 4 |
+| 1.5 Logical Django structure | Project Structure; config and seven feature apps, app-specific URLs, forms, models and views |
+| 1.6 Clean code | Meaningful names, separated responsibilities, Flake8 results and documented corrections; Validator Testing |
+| 1.7 Consistent URLs | config/urls.py and feature URLs; named Django paths and template URL tags |
+| 1.8 Main navigation and structure | UX Navigation, shared templates/base.html and responsive layouts; US01 |
+| 1.9 Custom Python logic | Server-calculated totals, session basket, payment checks, ownership enforcement, review validation |
+| 1.10 Functions using conditions/loops | basket/views.py and checkout/views.py; validation branches, item loops and subtotal calculations |
+| 1.11 Relational schema | Database Design and entity relationship diagram; Django migrations and model relationships |
+| 1.12 Three original custom models | DeskBoard, ProductReview and NewsletterSubscriber; Database Design and US08–US10 |
+| 1.13 Full CRUD | Front-end DeskBoards and ProductReview create/read/update/delete; admin products; TESTING.md section 4 |
+| 1.14 Deployment and equivalence testing | Live Heroku app, Deployment and TESTING.md sections 12 and 14; final release regression required |
+| 1.15 No obsolete commented-out code or broken internal links | Validation, manual navigation checks and final source/link review in testing documentation |
+| 1.16 Sensitive settings and DEBUG=False | Security, Config Vars, credential-audit.txt, production configuration verification |
+| 1.17 Git and documentation | Git commit history, Agile issue history and README |
+| 1.18 Structured Markdown README | This document and table of contents |
+| 1.19 Document deployment, database, tests and purpose | Deployment, Database Design, UX and Testing |
 
-        python manage.py runserver
+### LO2 – User Experience and Agile Development
 
-11. Open the application in a browser.
+| Criterion | Implementation and evidence |
+| --- | --- |
+| 2.1 Accessible, usable frontend | UX, screenshots, descriptive labels and alt text, responsive layout; US12 and testing section 7 |
+| 2.2 User stories and goal mapping | Agile Development table links every issue and its project goal |
+| 2.3 Functional, usability, responsiveness and data testing | Detailed TESTING.md; CRUD, permissions, payments, responsive and validation checks |
+| 2.4 Rationale, purpose and audience | UX, Target Users, User Needs Addressed and E-commerce Business Model |
+| 2.5 UX design work and diagrams | Branding, palette, typography, retrospective layout diagrams, ERD and implementation screenshots; no separate original wireframe pack claimed |
+| 2.6 Agile management of primary functions | Four-stage GitHub Projects workflow, issue priorities, timestamps and comments |
+| 2.7 User stories documented and implemented | US01–US15, acceptance criteria and development updates; US15 final completion follows regression checks |
 
-        http://localhost:8000/
+### LO3 – Search Engine Optimisation
 
-12. Access the administration interface using the superuser credentials.
+| Criterion | Implementation and evidence |
+| --- | --- |
+| 3.1 Findable page links | Shared navigation, category/product links, footer and contextual actions; protected actions require login |
+| 3.2 Meta description | templates/base.html |
+| 3.3 Parent-template site title | templates/base.html title block |
+| 3.4 Appropriate external link relationships | External rel attributes documented under Technical SEO; no paid/sponsored links are implemented |
+| 3.5 Sitemap | Live sitemap.xml, products/sitemaps.py and sitemap tests |
+| 3.6 robots.txt | Live robots.txt, templates/robots.txt, crawler directives and tests |
+| 3.7 404 response and recovery | Branded HTTP 404 page with return navigation; templates/404.html and US13 |
+| 3.8 Relevant text content | Original stationery descriptions, brand text and customer-support content |
 
-        http://localhost:8000/admin/
+### LO4 – Authentication and Authorisation
+
+| Criterion | Implementation and evidence |
+| --- | --- |
+| 4.1 Login, registration and clear purpose | Customer access to DeskBoards and reviews; US04 |
+| 4.2 Anonymous-only registration and login pages | Registration view guard and LoginView redirect_authenticated_user=True; successful direct-URL retest in development |
+| 4.3 Non-admin datastore protection | Django ORM and authorised staff-only admin; environment database credentials |
+| 4.4 Role-based authentication and registration | Customer registration and Django staff/admin permissions; US04 and US11 |
+| 4.5 Visible current login state | Conditional navigation and logout control in base template |
+| 4.6 Restricted access until appropriate login | login_required decorators, owner-filtered queries and administrative authorisation; US08–US11 |
+
+### LO5 – Marketing
+
+| Criterion | Implementation and evidence |
+| --- | --- |
+| 5.1 Facebook business presence | Facebook Business Page Mockup embedded under Digital Marketing Strategy (mockup permitted in the project brief) |
+| 5.2 Newsletter form | Front-end subscription form, NewsletterSubscriber model, duplicate checks and US10 |
+
+### LO6 – E-commerce Business Model
+
+| Criterion | Implementation and evidence |
+| --- | --- |
+| 6.1 Documented e-commerce business model | B2C E-commerce Business Model, revenue model, target audience and Digital Marketing Strategy |
 
 ## Future Enhancements
 
@@ -980,6 +1299,7 @@ The current application establishes the core functionality of an online statione
 
 Potential future improvements include:
 
+- Signed Stripe webhook integration and independent payment reconciliation.
 - Product search and advanced sorting.
 - Customer account profiles and order history.
 - Saved delivery addresses.
@@ -1000,13 +1320,20 @@ These enhancements would support the transition from an educational demonstratio
 
 ### Code and Development
 
-- Code Institute for providing educational resources and project guidance.
-- Django documentation for framework functionality and development guidance.
-- Bootstrap documentation for responsive layouts and interface components.
-- Stripe documentation for payment integration.
-- Heroku documentation for deployment guidance.
-- AI-assisted tools for development support, debugging, code explanations and documentation assistance.
-- Paulina Dolder for project conception, implementation, testing and design decisions.
+- [Code Institute](https://codeinstitute.net/) – course materials and the foundational student workspace template.
+- [Django documentation](https://docs.djangoproject.com/en/5.2/) – framework conventions, authentication, models, forms, security and deployment guidance.
+- [Bootstrap 5 documentation](https://getbootstrap.com/docs/5.3/) – responsive layout and navigation components.
+- [Stripe documentation](https://docs.stripe.com/) – hosted Checkout and sandbox payment integration.
+- [Heroku documentation](https://devcenter.heroku.com/) – application hosting, PostgreSQL and deployment.
+- [WhiteNoise documentation](https://whitenoise.readthedocs.io/) – static asset serving.
+- [Google Fonts](https://fonts.google.com/) – Playfair Display and DM Sans.
+- [Nu HTML Checker](https://validator.github.io/validator/), [Stylelint](https://stylelint.io/) and [Flake8](https://flake8.pycqa.org/) – validation and linting tools.
+
+#### AI assistance and attribution
+
+ChatGPT was used extensively as an AI-assisted development partner. Its assistance included code suggestions and generated code for Django models, forms, views and URL configurations; HTML templates; CSS; Stripe integration and deployment configuration; debugging and explanations; test procedure and validation assistance; and drafting/refining the README and supporting documentation. Code and documentation were adapted and integrated incrementally in the project repository, with feature behaviour and testing outcomes checked during development.
+
+The logo, stationery photography, marketing mockup and other visual assets were also created with AI assistance. The application concept, aesthetic direction, implementation decisions, integration and user-reported testing were undertaken by Paulina Dolder. AI assistance is explicitly acknowledged rather than represented as wholly unaided work.
 
 ### Media
 
